@@ -1,12 +1,23 @@
 # DDT_Lab_Continual · D1H 运动策略迁移
 
+**AI 接手**　先读 [AGENTS.md](AGENTS.md) 和 [当前交接卡](AI_TODO.md)，运行 `python3 scripts/status.py` 查看本机进度。
+
 **问题**　低速平地学到的控制策略，能让同一台 D1H 更快学会高速行驶或通过崎岖地面吗？
 
 基于 DDT_Lab_EGG 的 c7a332678f80a2aa9a98cbf1a784dcd7d36962b0，保留其 Isaac Lab 环境、执行器与 NP3O。受 [Continual Humanoid Motion Learning](https://arxiv.org/abs/2610.04231) 启发，只检验策略初始化的收益。这里不训练 LoRA-PNN，也没有自主进化或真机控制。
 
 ## Linux 上手
 
-将 DDT_Lab_Continual.bundle 放到 Linux 的 ~/DDT_ALL，与已有 DDT_Lab_EGG 文件夹并列。只在首次安装时克隆。
+推荐从 GitHub 获取最新交接卡。已有克隆先检查工作区，在干净的 main 分支运行 `git pull --ff-only`。首次使用运行以下命令。
+
+```bash
+cd ~/DDT_ALL
+git clone https://github.com/chenbinzhiegg/DDT_Lab_Continual.git
+cd DDT_Lab_Continual
+python3 scripts/status.py
+```
+
+离线时，将 DDT_Lab_Continual.bundle 放到 Linux 的 ~/DDT_ALL，与已有 DDT_Lab_EGG 文件夹并列。只在首次安装时克隆。
 
 ```bash
 cd ~/DDT_ALL
