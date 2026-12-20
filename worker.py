@@ -1,0 +1,159 @@
+"""One Isaac Sim process per training group or fixed test condition."""
+import importlib
+import json
+import sys
+import time
+from pathlib import Path
+from study import ROOT, STAGES, SPEED, PROBE, write_json
+
+out, name, *groups = sys.argv[1:]
+out = Path(out)
+plan = json.loads((out/"plan.json").read_text())
+task, mode = (name, "eval") if groups else STAGES[name]
+seed = plan["seed"] + (10000 if groups else 0)
+device = "cuda:0"
+sys.path.insert(0, str(ROOT/"source/ddt_lab"))
+from isaaclab.app import AppLauncher
+launcher = AppLauncher(headless=True, device=device)
+
+import ddt_lab
+import gymnasium as gym
+import torch
+from isaaclab.utils.io import dump_yaml
+from ddt_lab.algorithms.np3o import OnConstraintPolicyRunner, IsaacLabNP3OWrapper
+from transfer import checkpoints, freeze_first, inherit, read, restore, snapshot
+
+if Path(ddt_lab.__file__).resolve() != ROOT/"source/ddt_lab/ddt_lab/__init__.py":
+    raise ImportError(ddt_lab.__file__)
+
+
+def config():
+    terrain = "Rough" if task == "rough" else "Flat"
+    key = f"DDT-Velocity-{terrain}-D1H-v0"
+    entries = gym.spec(key).kwargs
+    cfg = entries["env_cfg_entry_point"]()
+    cfg.scene.num_envs = min(64, plan["envs"]) if groups else plan["envs"]
+    cfg.sim.device, cfg.seed = device, seed
+    cmd = cfg.commands.base_velocity
+    cmd.debug_vis = False
+    cmd.rel_heading_envs = cmd.rel_standing_envs = 0.0
+    cmd.ranges.lin_vel_y = cmd.ranges.ang_vel_z = (0., 0.)
+    cmd.ranges.lin_vel_x = (PROBE[task],)*2 if groups else (0., SPEED[task])
+    if task == "rough":
+        gen = cfg.scene.terrain.terrain_generator
+        noise = next(v for v in gen.sub_terrains.values() if hasattr(v, "noise_range"))
+        noise.proportion, noise.noise_range, noise.noise_step = 1., (-.025, .025), .005
+        gen.sub_terrains = {"random_rough": noise}
+        gen.num_rows, gen.num_cols, gen.seed = 4, 6, seed
+        gen.curriculum = False
+        cfg.scene.terrain.max_init_terrain_level = None
+        cfg.curriculum.terrain_levels = None
+    if groups:
+        cfg.observations.policy.enable_corruption = False
+        cfg.events.push_robot = None
+        cfg.events.base_external_force_torque = None
+    mod, attr = entries["np3o_cfg_entry_point"].split(":")
+    rc = getattr(importlib.import_module(mod), attr)()
+    rc["runner"]["save_interval"] = plan["interval"]
+    return key, cfg, rc
+
+
+class Runner(OnConstraintPolicyRunner):
+    def save(self, path, infos=None):
+        target = Path(path)
+        tmp = target.with_suffix(".part")
+        torch.save(snapshot(self, self.elapsed + time.monotonic() - self.start_time), tmp)
+        tmp.replace(target)
+
+
+def train(runner, folder):
+    model = runner.alg.actor_critic
+    total = plan["source" if name == "source" else "steps"]
+    saved = checkpoints(folder)
+    runner.elapsed = 0.
+    if saved:
+        runner.elapsed = restore(runner, read(saved[-1]))
+        print("恢复训练", saved[-1])
+    elif mode != "scratch":
+        inherit(model, read(out/"source"/f"model_{plan['source']}.pt"))
+    if mode == "freeze":
+        freeze_first(model)
+    runner.start_time = time.monotonic()
+    if not saved:
+        runner.save(folder/"model_0.pt")
+    remaining = total - runner.current_learning_iteration
+    if remaining > 0:
+        runner.learn(remaining, init_at_random_ep_len=True)
+        runner.writer.close()
+    final = read(folder/f"model_{total}.pt")
+    if final["iteration"] != total:
+        raise ValueError("checkpoint iteration mismatch")
+    write_json(out/(name+".json"), dict(task=task, mode=mode, seconds=final["seconds"],
+               trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
+               actor_trainable=sum(p.numel() for p in model.actor_teacher_backbone.parameters() if p.requires_grad),
+               iterations=total, resumed=bool(saved)))
+
+
+@torch.inference_mode()
+def evaluate(runner, env):
+    model = runner.alg.actor_critic.eval()
+    base = env.unwrapped
+    target = PROBE[task]
+    for group in groups:
+        rows = []
+        files = checkpoints(out/group)
+        if not files or int(files[-1].stem.split("_")[-1]) != plan["source" if group == "source" else "steps"]:
+            raise ValueError(f"检查点不完整 {group}")
+        for file in files:
+            ck = read(file)
+            inherit(model, ck)
+            obs = env.reset(seed=seed)[0]["policy"]
+            alive = torch.ones(base.num_envs, dtype=torch.bool, device=device)
+            err = torch.zeros(base.num_envs, device=device)
+            warmup, length = (2, 10) if plan["smoke"] else (50, 250)
+            for i in range(length):
+                action = model.act_inference(obs)
+                batch, _, term, timeout, _ = env.step(action)
+                obs = batch["policy"]
+                v = base.scene["robot"].data.root_lin_vel_b[:, 0]
+                alive &= ~(term | timeout) & torch.isfinite(v)
+                if i >= warmup:
+                    err += torch.where(alive, (v-target).abs(), 0.)
+            err /= length-warmup
+            if not torch.isfinite(action).all():
+                raise FloatingPointError(file)
+            row = dict(group=group, task=task, iteration=ck["iteration"], seconds=ck["seconds"],
+                       speed=target, trials=base.num_envs, survival=alive.float().mean().item(),
+                       mae=err[alive].mean().item() if alive.any() else None,
+                       success=(alive & (err <= .20*target)).float().mean().item())
+            rows.append(row)
+            print(row)
+        write_json(out/f"test_{task}_{group}.json", rows)
+
+
+def main():
+    key, cfg, rc = config()
+    rc["runner"]["max_iterations"] = plan["source" if name == "source" else "steps"]
+    folder = out/("probe_"+task if groups else name)
+    folder.mkdir(exist_ok=True)
+    cfg.log_dir = str(folder)
+    print(key, name, mode, seed, ddt_lab.__file__, flush=True)
+    env = gym.make(key, cfg=cfg)
+    try:
+        wrapped = IsaacLabNP3OWrapper(env, device=device)
+        assert wrapped.num_actions == 8 and (wrapped.n_scan > 0) == (task == "rough")
+        runner = Runner(wrapped, rc, log_dir=None if groups else str(folder), device=device)
+        dump_yaml(str(folder/"env.yaml"), cfg)
+        dump_yaml(str(folder/"np3o.yaml"), rc)
+        if groups:
+            evaluate(runner, env)
+        else:
+            train(runner, folder)
+    finally:
+        env.close()
+
+
+try:
+    main()
+finally:
+    launcher.app.close()

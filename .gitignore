@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pt
+*.onnx
+*.usd*
+*.stl
+*.STL
+*.urdf
+runs/
+logs/
+.env
+.venv/
