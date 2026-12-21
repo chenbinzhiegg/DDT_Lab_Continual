@@ -2,9 +2,9 @@
 
 ## 当前交接卡（每轮更新这里）
 
-- **下一步 L04**　先运行 `python3 scripts/status.py` 和 `tail -60 runs/D-20261221-095224.log`。正式 D 在 tmux 会话 continual-D 中串行执行，勿重复启动。eval_A 完成后先核对 source 平地低速及 A 的 summary.md，再跟进 B 和 L06。
+- **下一步**　默认 D 已结束，无需重启。先运行 `python3 scripts/status.py`。建议下一轮先诊断低速源策略的机身接触终止，验证稳定跟踪后再比较迁移。用户暂缓 PPT 和讲稿。
 - **目标**　四天内优先拿到一组可解释的 D1H 迁移对照。方案 D 先 A 后 B。A 扩展速度范围，B 保持低速并改为崎岖地形。先保证基本对照，暂不加 LoRA、旋转跳跃、世界模型。
-- **进度**　2026-12-21 09:52:58 CST Legion，L01–L03 已完成。实验基线 71cdf1c，正式启动版本 f783a20。源策略日志迭代 34/1000，最近存档 source/model_0.pt，下一存档第 200 轮。正式目录 runs/e1024_s1000_t600_i200_seed42/。正式效果与真机均未验证。
+- **进度**　2026-12-21 10:40 CST Legion，默认 D、seed 42 已完成，无在跑任务。实验基线 71cdf1c，启动版本 f783a20，正式目录 runs/e1024_s1000_t600_i200_seed42/，日志 runs/D-20261221-095224.log。已核对 [50 条正式评估](results/e1024_s1000_t600_i200_seed42/metrics.csv)。单种子 Isaac 仿真，真机未验证。
 - **依赖**　原 Linux 的 env_isaaclab、CUDA、同级 DDT_Lab_EGG/ddt_ros2_control/urdfs。Git 不携带这些资源，也不携带训练检查点。
 - **组会主问题**　与随机初始化相比，复用低速 Actor 在相同目标训练预算下能否更早达标？回测低速是否退化？参考 [Continual Humanoid Motion Learning](https://arxiv.org/abs/2610.04231)，本项目仅验证初始化收益。
 
@@ -13,9 +13,9 @@
 - [x] **L01 环境预检**　核对 Python 3.11、CUDA、12 个资产散列和 ddt_lab 的实际来源。应指向本项目 source。失败时先查 README 跨机排错。若旧环境变量指向 Mac 或其他模型，确认同级资产后用 `unset DDT_MODEL_DIR` 再试。
 - [x] **L02 短跑**　`bash run.sh --smoke`。看 `python3 scripts/status.py` 中 runs/smoke_seed42，五个训练组各 2 轮，A/B 评估文件齐全，报告有 SMOKE 标识。首次必须实际执行，不能把已跳过的旧结果算作重新验证。短跑指标不能用于汇报。
 - [x] **L03 正式启动**　L02 通过且用户要求继续实验时，在 tmux 中运行下方命令。一次启动即包含 L04、L05，不用每项重新启动。启动后记录日志、会话名和最新迭代。
-- [ ] **L04 A 验收**　查看正式目录的 source、A_scratch、A_transfer，核对低速源策略是否有效及高速评估。A 完成先读 summary.md，保留阶段性结果。源策略若未学会，不据此下迁移结论。
-- [ ] **L05 B 验收**　核对 B_scratch、B_transfer 以及 rough 测试，检查两组均回测 flat。A 的权重不能作为 B 的源。只需补 B 时用 `bash run.sh --suite B` 并沿用原预算。
-- [ ] **L06 组会材料**　核对 metrics.csv、curves.svg、summary.md。记录各组首次达到 70% 达标率的检查点、最终存活率和速度 MAE、低速回测及含源训练的总耗时。没达到就写未达到。单种子只报告初步趋势，优先保留失败案例。将主要数字写进本文件，跨机也能看到。
+- [x] **L04 A 验收**　查看正式目录的 source、A_scratch、A_transfer，核对低速源策略是否有效及高速评估。A 完成先读 summary.md，保留阶段性结果。源策略若未学会，不据此下迁移结论。
+- [x] **L05 B 验收**　核对 B_scratch、B_transfer 以及 rough 测试，检查两组均回测 flat。A 的权重不能作为 B 的源。只需补 B 时用 `bash run.sh --suite B` 并沿用原预算。
+- [x] **L06 指标核对与记录（按用户要求暂缓 PPT 和讲稿）**　核对 metrics.csv、curves.svg、summary.md。记录各组首次达到 70% 达标率的检查点、最终存活率和速度 MAE、低速回测及含源训练的总耗时。没达到就写未达到。单种子只报告初步趋势，优先保留失败案例。将主要数字写进本文件，跨机也能看到。
 
 ### L03 默认命令（仓库根目录，Bash）
 
@@ -35,3 +35,21 @@ bash run.sh 2>&1 | tee "runs/D-$(date +%Y%m%d-%H%M%S).log"
 - 2026-12-21 Legion（Linux，RTX 5070 Laptop 8 GB）｜实验基线 71cdf1c，接手 9d34fab｜只读检查无旧作业，bash run.sh --check 通过，Python 3.11、Torch 2.7.0+cu128、12 个资产及本仓库 ddt_lab 已核对。ROS Humble 的 scripts 抢先导入，f783a20 增加本地包标记后 env_isaaclab 下 python -m unittest discover -s tests -v 通过 5/5。训练源码摘要不变。
 - 2026-12-21 Legion｜9d34fab，bash run.sh --smoke，seed 42｜runs/smoke-20261221-0950.log，runs/smoke_seed42/。首次 Isaac 短跑结束，五组均从零轮开始，存档 0、1、2 齐全，A/B 评估 11 个组合共 33 行，报告 SMOKE 标记和 SVG 已核验。仅验证链路。
 - 2026-12-21 09:52:58 CST Legion｜f783a20，tmux continual-D 执行上方 L03 默认命令 bash run.sh，D、seed 42、无 freeze｜runs/D-20261221-095224.log，runs/e1024_s1000_t600_i200_seed42/，源码摘要与短跑一致。source 正在运行，日志迭代 34/1000，已存 model_0.pt。下一步 python3 scripts/status.py，按 L04 验收。
+- 2026-12-21 10:18 Legion｜f783a20，默认 D seed 42 继续运行｜source 1000、A 两组 600 轮完成。stage_A/ 中已备份 28 条评估及报告。A 初始 Actor 与 source 末轮逐项一致，其他模型参数与随机组相同。源策略低速最高 7/64（800 轮），末轮 6/64，A 高速均未达到 70%。B_scratch 已启动，下一步 python3 scripts/status.py。
+- 2026-12-21 10:40 Legion｜f783a20，tmux continual-D，bash run.sh，seed 42｜runs/e1024_s1000_t600_i200_seed42/。五组均未中断，source/model_1000.pt 和四个目标组 model_600.pt 已保存。22 个权重文件均可读取且模型参数有限。A、B 迁移初始 Actor 与源末轮一致，其余模型参数与对应随机组一致，优化器无历史。两次源策略低速评估文件完全一致。已核对 summary.md、curves.svg 和 metrics.csv，进程退出、锁空闲。下一条命令 python3 scripts/status.py。
+
+### 2026-12-21 正式实验结果
+
+每项 64 个环境，5 秒存活且后 4 秒速度 MAE 不超过指令的 20% 才算达标。下表为末轮，MAE 单位 m/s，仅统计存活者。无存活时记为缺失。所有组在各自测试的全部检查点均未达到 70% 达标率。
+
+|组别及测试|存活数|达标数|MAE|平地 0.4 m/s 回测（存活数、达标数、MAE）|训练分钟（含源）|
+|---|---:|---:|---:|---|---:|
+|源策略平地 0.4|35|6|0.361|35、6、0.361|10.58|
+|A 随机平地 1.2|21|0|0.682|21、2、0.204|6.26|
+|A 迁移平地 1.2|9|0|0.589|20、0、0.364|16.87|
+|B 随机崎岖 0.4|0|0|缺失|0、0、缺失|10.11|
+|B 迁移崎岖 0.4|21|0|0.591|28、2、0.532|20.59|
+
+源策略低速最高 7/64（第 800 轮）。迁移后低速达标从 6/64 降至 A 的 0/64、B 的 2/64。B 迁移在崎岖地形的第 0、200、400、600 轮存活数为 21、0、0、21，首末 MAE 从 0.339 升至 0.591。未观察到更早达标，源策略尚弱，不能推断迁移方法普遍无效。
+
+训练日志中源策略最后 100 轮的平均回合长度均值为 58.7 控制步（约 1.17 秒），term_base_contact 均值为 1.000。建议先排查 base_link 接触终止和短回合原因。该日志含探索噪声，与固定指令评估分开解释。全流程约 48 分钟，五组净训练合计 43.23 分钟，共用源训练只计一次。
