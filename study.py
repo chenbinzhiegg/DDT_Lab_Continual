@@ -72,6 +72,7 @@ def main():
     parser.add_argument("--suite", choices=["A","B","D","source"], default="D")
     parser.add_argument("--legs", choices=["implicit", "egg-dc", "scaled-pd"], default="implicit",
                         help="egg-dc 使用 EGG 历史平地训练的腿部直流电机参数，scaled-pd 缩小隐式腿部动作幅度")
+    parser.add_argument("--precision", action="store_true", help="加强速度跟踪并降低动作探索噪声")
     parser.add_argument("--freeze", action="store_true", help="A 追加冻结首层对照")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--envs", type=int, default=1024)
@@ -92,7 +93,8 @@ def main():
     cfg["speed"], cfg["probe"] = SPEED, PROBE
     label = "smoke" if args.smoke else f"e{args.envs}_s{args.source}_t{args.steps}_i{args.interval}"
     cfg["legs"] = args.legs
-    label += "_" + args.legs
+    cfg["precision"] = args.precision
+    label += "_" + args.legs + ("_precision" if args.precision else "")
     out = ROOT/"runs"/f"{label}_seed{args.seed}"
     print(out, " → ".join(stages))
     if args.dry_run:
