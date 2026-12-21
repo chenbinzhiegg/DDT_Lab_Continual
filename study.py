@@ -67,6 +67,46 @@ def preflight():
     print("CUDA", torch.ones(1, device="cuda").item(), torch.cuda.get_device_name(), torch.__version__, folder)
 
 
+def calibrated_source(path, inspect=True):
+    """Validate a local actor-only calibration before sharing its feedback."""
+    import math
+    path = path.resolve()
+    if path.parents[2] != ROOT/"runs" or path.parent.name != "source":
+        raise ValueError("请指定本项目 runs 下的校准权重")
+    meta = json.loads((path.parents[1]/"calibration.json").read_text())
+    blob = path.read_bytes()
+    if not inspect:
+        return dict(path=str(path.relative_to(ROOT)), sha256=hashlib.sha256(blob).hexdigest(),
+                    iteration=meta["source"])
+    import torch
+    import io
+    ck = torch.load(io.BytesIO(blob), map_location="cpu", weights_only=True)
+    if (meta["smoke"] or meta != ck["calibration"] or meta["source"] != ck["iteration"]
+            or meta["legs"] != "scaled-pd" or not meta["precision"]
+            or len(ck["action_filter"]) != 11 or not all(map(math.isfinite, ck["action_filter"]))
+            or not all(torch.isfinite(v).all() for v in ck["actor"].values())):
+        raise ValueError("需要完整的正式校准策略")
+    return dict(path=str(path.relative_to(ROOT)), sha256=hashlib.sha256(blob).hexdigest(),
+                seconds=ck["seconds"], iteration=ck["iteration"], weights=ck["action_filter"])
+
+
+def import_source(out, info):
+    blob = (ROOT/info["path"]).read_bytes()
+    if hashlib.sha256(blob).hexdigest() != info["sha256"]:
+        raise ValueError("校准权重已变化")
+    target = out/"source"/f"model_{info['iteration']}.pt"
+    target.parent.mkdir(exist_ok=True)
+    if target.exists():
+        if target.read_bytes() != blob:
+            raise ValueError("已导入的校准权重不匹配")
+    else:
+        tmp = target.with_suffix(".part")
+        tmp.write_bytes(blob)
+        tmp.replace(target)
+    write_json(out/"source.json", dict(task="flat", mode="calibrated", iterations=info["iteration"],
+                                       seconds=info["seconds"], sha256=info["sha256"]))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--suite", choices=["A","B","D","source"], default="D")
@@ -75,6 +115,7 @@ def main():
     parser.add_argument("--precision", action="store_true", help="加强速度跟踪并降低动作探索噪声")
     parser.add_argument("--refine-from", type=Path, help="使用已训练的 scaled-pd 源策略微调动作头")
     parser.add_argument("--damped", action="store_true", help="微调低速源策略，平滑腿部动作并补偿轮速变化")
+    parser.add_argument("--calibrated", type=Path, help="导入校准低速策略，所有组共享相同反馈参数")
     parser.add_argument("--freeze", action="store_true", help="A 追加冻结首层对照")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--envs", type=int, default=1024)
@@ -91,6 +132,12 @@ def main():
     if min(args.source,args.steps,args.interval) < 1 or args.envs < 8 or args.seed < 0:
         parser.error("迭代数应为正，至少 8 个环境，seed 非负")
     stages = plan(args.suite, args.freeze)
+    if args.calibrated:
+        if args.suite == "source" or args.refine_from or args.damped or args.legs == "egg-dc":
+            parser.error("校准模式仅用于目标任务")
+        info = calibrated_source(args.calibrated, not (args.dry_run or args.report))
+        args.source, args.legs, args.precision = info["iteration"], "scaled-pd", True
+        stages[0] = "import_source"
     cfg = {k: vars(args)[k] for k in ("seed","envs","source","steps","interval","smoke")}
     cfg["speed"], cfg["probe"] = SPEED, PROBE
     label = "smoke" if args.smoke else f"e{args.envs}_s{args.source}_t{args.steps}_i{args.interval}"
@@ -113,6 +160,11 @@ def main():
             parser.error("--damped 需要 --refine-from")
         cfg["action_filter"] = [0.25, -0.30]
         label += "_damped"
+    if args.calibrated:
+        cfg["calibrated"] = info
+        if "weights" in info:
+            cfg["action_filter"] = info["weights"]
+        label += "_shared_" + info["sha256"][:10]
     out = ROOT/"runs"/f"{label}_seed{args.seed}"
     print(out, " → ".join(stages))
     if args.dry_run:
@@ -137,6 +189,9 @@ def main():
         raise SystemExit("源码或配置已变，请先归档旧 runs 子目录")
     write_json(file,cfg)
     for stage in stages:
+        if stage == "import_source":
+            import_source(out, cfg["calibrated"])
+            continue
         done = out/(stage+".json")
         if stage.startswith("eval_"):
             if stage == "eval_source":

@@ -22,6 +22,8 @@ def build(out):
     lines = [f"# {title}", "", "速度单位 m/s。MAE 只统计存活回合，— 表示无存活。时间不含启动与评估。", "",
              "|测试|组别|迭代|存活率|达标率|MAE|训练分钟|含源训练分钟|",
              "|---|---|---:|---:|---:|---:|---:|---:|"]
+    if cfg.get("calibrated"):
+        lines.insert(2, "随机组和迁移组共享固定反馈补偿。source 迭代指校准轮数。含源时间对两组均计入一次完整源策略成本。")
     source = json.loads((out/"source.json").read_text())["seconds"]
     labels = {"flat":"平地低速", "fast":"平地高速", "rough":"崎岖低速"}
     colors = {"scratch":"#ae4b24", "transfer":"#007c75", "freeze":"#5246bc"}
@@ -45,7 +47,7 @@ def build(out):
                 continue
             r = rows[-1]
             mae = "—" if r["mae"] is None else f'{r["mae"]:.3f}'
-            total = r["seconds"] + (source if group.endswith(("transfer","freeze")) else 0)
+            total = r["seconds"] + (source if group.endswith(("transfer","freeze")) or (cfg.get("calibrated") and group!="source") else 0)
             lines.append(f'|{label}|{group}|{r["iteration"]}|{r["survival"]:.1%}|{r["success"]:.1%}|{mae}|{r["seconds"]/60:.2f}|{total/60:.2f}|')
             if group=="source" and not source_only:
                 continue
