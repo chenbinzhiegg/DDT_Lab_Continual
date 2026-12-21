@@ -58,6 +58,33 @@ def _keep_eval(module, inputs):
     module.eval()
 
 
+def configure_a_ablation(cfg, rc, variant):
+    """One change per A transfer screening run."""
+    if variant == "noise":
+        rc["policy"]["init_noise_std"] = 0.12
+    elif variant == "reward":
+        cfg.rewards.track_lin_vel_xy_exp.params["std"] = 0.5
+    elif variant == "bn_lr":
+        rc["algorithm"]["learning_rate"] = 1e-5
+
+
+def apply_a_ablation(alg, variant):
+    """Keep selected source statistics fixed in rollouts and PPO minibatches."""
+    import torch
+    actor = alg.actor_critic.actor_teacher_backbone
+    if variant in ("norm", "bn_norm", "protected"):
+        actor.obs_normalizer.register_forward_pre_hook(_keep_eval)
+    if variant in ("bn", "bn_lr", "bn_norm", "features", "protected"):
+        for block in (actor.mlp_encoder, actor.latent_layer):
+            for module in block.modules():
+                if isinstance(module, torch.nn.BatchNorm1d):
+                    module.register_forward_pre_hook(_keep_eval)
+    if variant in ("features", "protected"):
+        for module in (actor.mlp_encoder, actor.latent_layer, actor.vel_layer, actor.projector):
+            module.requires_grad_(False)
+        alg.imi_flag = False
+
+
 def configure_damping(cfg, rc):
     # Penalize body oscillation during the final low-speed policy update.
     cfg.rewards.ang_vel_xy_l2.weight = -0.2

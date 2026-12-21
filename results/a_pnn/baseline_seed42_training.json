@@ -1,0 +1,9 @@
+{
+  "task": "fast",
+  "mode": "transfer",
+  "seconds": 284.2062949710016,
+  "trainable": 615687,
+  "actor_trainable": 230395,
+  "iterations": 480,
+  "resumed": false
+}

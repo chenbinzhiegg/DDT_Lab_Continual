@@ -1,0 +1,16 @@
+{
+  "task": "fast",
+  "mode": "transfer",
+  "seconds": 337.59396304599795,
+  "trainable": 625472,
+  "actor_trainable": 240180,
+  "actor_total": 470575,
+  "pnn": {
+    "rank": 0,
+    "lateral_rank": 4,
+    "alpha": 1.0,
+    "routing": "task_identifier"
+  },
+  "iterations": 480,
+  "resumed": false
+}
