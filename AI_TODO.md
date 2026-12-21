@@ -2,9 +2,9 @@
 
 ## 当前交接卡（每轮更新这里）
 
-- **下一步**　默认 D 已结束，无需重启。先运行 `python3 scripts/status.py`。建议下一轮先诊断低速源策略的机身接触终止，验证稳定跟踪后再比较迁移。用户暂缓 PPT 和讲稿。
+- **下一步**　用户关机暂停，勿启动 A/B 或 PPT。开机先做 AGENTS.md 检查，确认没有活跃作业，再用 `bash run.sh --suite source --legs scaled-pd --precision --source 3600` 从第 3000 轮续训并评估。
 - **目标**　四天内优先拿到一组可解释的 D1H 迁移对照。方案 D 先 A 后 B。A 扩展速度范围，B 保持低速并改为崎岖地形。先保证基本对照，暂不加 LoRA、旋转跳跃、世界模型。
-- **进度**　2026-12-21 10:40 CST Legion，默认 D、seed 42 已完成，无在跑任务。实验基线 71cdf1c，启动版本 f783a20，正式目录 runs/e1024_s1000_t600_i200_seed42/，日志 runs/D-20261221-095224.log。已核对 [50 条正式评估](results/e1024_s1000_t600_i200_seed42/metrics.csv)。单种子 Isaac 仿真，真机未验证。
+- **进度**　2026-12-21 11:44 CST Legion，源策略 3000/3600，已暂停，训练进程退出。目录 runs/e1024_s3600_t600_i200_scaled-pd_precision_seed42/，日志 runs/src-ext.log。第 1800 轮首次达到 70%，2000 轮回落，之后尚未评估。旧 D 结果见下方。
 - **依赖**　原 Linux 的 env_isaaclab、CUDA、同级 DDT_Lab_EGG/ddt_ros2_control/urdfs。Git 不携带这些资源，也不携带训练检查点。
 - **组会主问题**　与随机初始化相比，复用低速 Actor 在相同目标训练预算下能否更早达标？回测低速是否退化？参考 [Continual Humanoid Motion Learning](https://arxiv.org/abs/2610.04231)，本项目仅验证初始化收益。
 
@@ -53,3 +53,6 @@ bash run.sh 2>&1 | tee "runs/D-$(date +%Y%m%d-%H%M%S).log"
 源策略低速最高 7/64（第 800 轮）。迁移后低速达标从 6/64 降至 A 的 0/64、B 的 2/64。B 迁移在崎岖地形的第 0、200、400、600 轮存活数为 21、0、0、21，首末 MAE 从 0.339 升至 0.591。未观察到更早达标，源策略尚弱，不能推断迁移方法普遍无效。
 
 训练日志中源策略最后 100 轮的平均回合长度均值为 58.7 控制步（约 1.17 秒），term_base_contact 均值为 1.000。建议先排查 base_link 接触终止和短回合原因。该日志含探索噪声，与固定指令评估分开解释。全流程约 48 分钟，五组净训练合计 43.23 分钟，共用源训练只计一次。
+- 2026-12-21 Legion｜7741705，seed 42，bash run.sh --suite source --legs egg-dc 和 --legs scaled-pd（各先 --smoke）。EGG 历史 d1h_flat 的 DCMotor 刚度 40、阻尼 1，732281f 将共用腿部改成跳跃用隐式 PD 600/400/400、阻尼 8，原动作幅度未匹配。原模型回放 29 次接触时倾角均超过 108°，最低峰值力约 35 N，是真实翻倒。保留 1 N 终止阈值。第 1000 轮同预算，历史电机存活 62/64、达标 0/64。只缩小隐式腿部动作至 1/60、0.05、0.05，存活 64/64、达标 20/64，末 100 轮平均回合从 58.7 步升至 885.4 步。日志 runs/src-dc.log、runs/src-pd.log。
+- 2026-12-21 Legion｜af7a429，bash run.sh --suite source --legs scaled-pd --precision --source 2000（先 --smoke），速度奖励权重 4、核宽 0.2，初始噪声 0.45、熵系数 0.001，评估不变。runs/src-prec.log 和 runs/src-check.log。第 1800 轮在 10042/10043/10044 分别达标 45/47/48 个，第 2000 轮 38/43/39 个（各 64），尚不稳定。[正式数据](results/source_diagnosis/flat.csv)、[接触及复测](results/source_diagnosis/replay.json)。CPU 测试 8/8，三种配置均已实际完成 Isaac 源策略短跑，未上真机。
+- 2026-12-21 11:44 Legion｜训练代码 af7a429，延长脚本 c242320，env_isaaclab 下 python scripts/extend_source.py runs/e1024_s2000_t600_i200_scaled-pd_precision_seed42 --source 3600，seed 42，独立目录延长同组预算。按用户要求在 model_3000.pt 写入后暂停，已核验轮数、参数有限、优化器状态存在、GPU 释放。下一步按顶部命令续训剩余 600 轮，不再重复执行 extend_source.py。
