@@ -32,6 +32,18 @@ def config():
     key = f"DDT-Velocity-{terrain}-D1H-v0"
     entries = gym.spec(key).kwargs
     cfg = entries["env_cfg_entry_point"]()
+    if plan.get("legs") == "egg-dc":
+        # EGG d1h_flat 2026-12-11 params/env.yaml, before the jump-task PD change.
+        from isaaclab.actuators import DCMotorCfg
+        cfg.scene.robot.actuators["legs"] = DCMotorCfg(
+            joint_names_expr=[".*(hip|thigh|calf)_joint"], effort_limit=80.0,
+            saturation_effort=80.0, velocity_limit=20.0, stiffness=40.0, damping=1.0,
+            friction=0.0,
+        )
+    elif plan.get("legs") == "scaled-pd":
+        # Retain implicit support, match nominal Kp * action_scale to EGG locomotion.
+        for leg in (cfg.actions.fl_leg_pos, cfg.actions.fr_leg_pos):
+            leg.scale = {".*_hip_joint": 10.0 / 600.0, ".*_thigh_joint": 0.05, ".*_calf_joint": 0.05}
     cfg.scene.num_envs = min(64, plan["envs"]) if groups else plan["envs"]
     cfg.sim.device, cfg.seed = device, seed
     cmd = cfg.commands.base_velocity

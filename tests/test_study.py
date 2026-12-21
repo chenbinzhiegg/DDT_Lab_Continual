@@ -75,6 +75,7 @@ class Test(unittest.TestCase):
         update(c)
 
     def test_plan(self):
+        self.assertEqual(plan("source",False),["source","eval_source"])
         self.assertEqual(plan("D",False),["source","A_scratch","A_transfer","eval_A","B_scratch","B_transfer","eval_B"])
         self.assertNotIn("A_scratch",plan("B",False))
         self.assertIn("A_freeze",plan("A",True))

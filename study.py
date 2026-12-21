@@ -23,6 +23,8 @@ PROBE = {"flat": .4, "fast": 1.2, "rough": .4}
 
 
 def plan(suite, freeze):
+    if suite == "source":
+        return ["source", "eval_source"]
     stages = ["source"]
     for letter in ("AB" if suite == "D" else suite):
         stages += [letter + "_scratch", letter + "_transfer"]
@@ -67,7 +69,9 @@ def preflight():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--suite", choices=["A","B","D"], default="D")
+    parser.add_argument("--suite", choices=["A","B","D","source"], default="D")
+    parser.add_argument("--legs", choices=["implicit", "egg-dc", "scaled-pd"], default="implicit",
+                        help="egg-dc 使用 EGG 历史平地训练的腿部直流电机参数，scaled-pd 缩小隐式腿部动作幅度")
     parser.add_argument("--freeze", action="store_true", help="A 追加冻结首层对照")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--envs", type=int, default=1024)
@@ -87,6 +91,8 @@ def main():
     cfg = {k: vars(args)[k] for k in ("seed","envs","source","steps","interval","smoke")}
     cfg["speed"], cfg["probe"] = SPEED, PROBE
     label = "smoke" if args.smoke else f"e{args.envs}_s{args.source}_t{args.steps}_i{args.interval}"
+    cfg["legs"] = args.legs
+    label += "_" + args.legs
     out = ROOT/"runs"/f"{label}_seed{args.seed}"
     print(out, " → ".join(stages))
     if args.dry_run:
@@ -113,6 +119,13 @@ def main():
     for stage in stages:
         done = out/(stage+".json")
         if stage.startswith("eval_"):
+            if stage == "eval_source":
+                if not done.exists() or not (out/"test_flat_source.json").is_file():
+                    subprocess.run([sys.executable,"-u","worker.py",str(out),"flat","source"],check=True)
+                    write_json(done,{"groups":["source"]})
+                from report import build
+                build(out)
+                continue
             letter = stage[-1]
             groups = ["source"] + [k for k in STAGES if k.startswith(letter) and (out/(k+".json")).exists()]
             if not done.exists() or json.loads(done.read_text())["groups"] != groups:
