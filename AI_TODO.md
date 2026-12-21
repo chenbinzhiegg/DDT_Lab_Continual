@@ -2,9 +2,9 @@
 
 ## 当前交接卡（每轮更新这里）
 
-- **下一步**　用户关机暂停，勿启动 A/B 或 PPT。开机先做 AGENTS.md 检查，确认没有活跃作业，再用 `bash run.sh --suite source --legs scaled-pd --precision --source 3600` 从第 3000 轮续训并评估。
+- **下一步**　已停机就绪，不再自动启动。先 python3 scripts/status.py。0.4 m/s 已稳定达标，0.2 仍不足。若继续 A/B，先设计同等反馈对照，明确迁移的是 Actor 加反馈。校准权重只含策略，需 transfer.inherit 加载，不能直接恢复优化器。
 - **目标**　四天内优先拿到一组可解释的 D1H 迁移对照。方案 D 先 A 后 B。A 扩展速度范围，B 保持低速并改为崎岖地形。先保证基本对照，暂不加 LoRA、旋转跳跃、世界模型。
-- **进度**　2026-12-21 11:44 CST Legion，源策略 3000/3600，已暂停，训练进程退出。目录 runs/e1024_s3600_t600_i200_scaled-pd_precision_seed42/，日志 runs/src-ext.log。第 1800 轮首次达到 70%，2000 轮回落，之后尚未评估。旧 D 结果见下方。
+- **进度**　2026-12-21 13:15 Legion，原 3600 轮已完成。推荐 runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt，配套 562abaa，使用 scaled-pd。五个新测试种子下 0.4 m/s 达标 318/320。详见 [验收数据](results/source_diagnosis/validation.csv)。无在跑任务。
 - **依赖**　原 Linux 的 env_isaaclab、CUDA、同级 DDT_Lab_EGG/ddt_ros2_control/urdfs。Git 不携带这些资源，也不携带训练检查点。
 - **组会主问题**　与随机初始化相比，复用低速 Actor 在相同目标训练预算下能否更早达标？回测低速是否退化？参考 [Continual Humanoid Motion Learning](https://arxiv.org/abs/2610.04231)，本项目仅验证初始化收益。
 
@@ -56,3 +56,8 @@ bash run.sh 2>&1 | tee "runs/D-$(date +%Y%m%d-%H%M%S).log"
 - 2026-12-21 Legion｜7741705，seed 42，bash run.sh --suite source --legs egg-dc 和 --legs scaled-pd（各先 --smoke）。EGG 历史 d1h_flat 的 DCMotor 刚度 40、阻尼 1，732281f 将共用腿部改成跳跃用隐式 PD 600/400/400、阻尼 8，原动作幅度未匹配。原模型回放 29 次接触时倾角均超过 108°，最低峰值力约 35 N，是真实翻倒。保留 1 N 终止阈值。第 1000 轮同预算，历史电机存活 62/64、达标 0/64。只缩小隐式腿部动作至 1/60、0.05、0.05，存活 64/64、达标 20/64，末 100 轮平均回合从 58.7 步升至 885.4 步。日志 runs/src-dc.log、runs/src-pd.log。
 - 2026-12-21 Legion｜af7a429，bash run.sh --suite source --legs scaled-pd --precision --source 2000（先 --smoke），速度奖励权重 4、核宽 0.2，初始噪声 0.45、熵系数 0.001，评估不变。runs/src-prec.log 和 runs/src-check.log。第 1800 轮在 10042/10043/10044 分别达标 45/47/48 个，第 2000 轮 38/43/39 个（各 64），尚不稳定。[正式数据](results/source_diagnosis/flat.csv)、[接触及复测](results/source_diagnosis/replay.json)。CPU 测试 8/8，三种配置均已实际完成 Isaac 源策略短跑，未上真机。
 - 2026-12-21 11:44 Legion｜训练代码 af7a429，延长脚本 c242320，env_isaaclab 下 python scripts/extend_source.py runs/e1024_s2000_t600_i200_scaled-pd_precision_seed42 --source 3600，seed 42，独立目录延长同组预算。按用户要求在 model_3000.pt 写入后暂停，已核验轮数、参数有限、优化器状态存在、GPU 释放。下一步按顶部命令续训剩余 600 轮，不再重复执行 extend_source.py。
+
+- 2026-12-21 Legion｜af7a429 训练逻辑，335dd3c 接手。bash run.sh --suite source --legs scaled-pd --precision --source 3600 从 3000 完成剩余 600 轮，runs/src-resume3000.log，原目录 runs/e1024_s3600_t600_i200_scaled-pd_precision_seed42/。标准种子 10042 最后三个存档达标 21、25、27/64。额外复测见 runs/src-v3600.log。原策略不稳定。
+- ca2323a、46c825b｜从原第 2000 轮另开冻结编码器的微调，runs/src-head.log 和 src-damped.log。前者 1200 轮达标 32/64。后者加入腿部平滑与轮速补偿，初始 53/64，800 轮降至 29/64，未采用。短跑和复测分别见 runs/smoke*、runs/src-holdout.log。
+- 562abaa｜env_isaaclab 下 python scripts/calibrate_source.py runs/e1024_s3600_t600_i200_scaled-pd_precision_seed42/source/model_2000.pt，先 --smoke 后正式运行。冻结第 2000 轮 Actor，在 2048 环境随机指令 0–0.5 m/s 上用交叉熵法优化 11 个反馈参数，seed 742，80 轮。训练使用无观测噪声、无推搡和外力的平地配置，保留初始状态、质量和摩擦等随机化。日志 runs/src-cal.log、runs/src-validation.log。Actor 权重单独使用会丢失反馈。CPU 11/11，Isaac 验收 48 条，单一训练种子，真机未验证。
+- 验收命令 python scripts/diagnose_source.py runs/calibrate_r80_25c91dd793_seed742 --iterations 60 70 80 --seeds 10042。标准 0.4 m/s 三次均为 64/64。独立种子 10201–10205 各自单独启动仿真，原 2000、3600 轮分别 201、129/320，校准 0、60、70、80 轮分别 268、318、317、318/320。末轮 0.2、0.3、0.4、0.5 m/s 均存活 320/320，达标 183、295、318、317/320。13:15 确认进程与 GPU 已释放。
