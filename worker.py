@@ -61,6 +61,9 @@ def config():
     if name == "source" and plan.get("refine"):
         from locomotion import configure_refinement
         configure_refinement(cfg, rc)
+        if plan.get("action_filter"):
+            from locomotion import configure_damping
+            configure_damping(cfg, rc)
     rc["runner"]["save_interval"] = plan["interval"]
     return key, cfg, rc
 
@@ -96,6 +99,9 @@ def train(runner, folder):
         print("微调源策略", ck, parent["iteration"])
     elif mode != "scratch":
         inherit(model, read(out/"source"/f"model_{plan['source']}.pt"))
+    if plan.get("action_filter"):
+        from locomotion import set_filter
+        set_filter(model, plan["action_filter"])
     if mode == "freeze":
         freeze_first(model)
     runner.start_time = time.monotonic()

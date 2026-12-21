@@ -1,12 +1,14 @@
 """Transfer only the deterministic policy and its observation statistics."""
 import torch
+from locomotion import set_filter
 
 
 def snapshot(runner, seconds):
     alg = runner.alg
     model = alg.actor_critic
     actor = model.actor_teacher_backbone
-    return dict(actor=actor.state_dict(), count=actor.obs_normalizer.count,
+    return dict(actor=actor.state_dict(), action_filter=getattr(actor, "filter_weights", None),
+                count=actor.obs_normalizer.count,
                 critic_count=model.critic_obs_normalizer.count, model=model.state_dict(),
                 optimizer=alg.optimizer.state_dict(), k=alg.k_value,
                 lr=alg.learning_rate, iteration=runner.current_learning_iteration,
@@ -15,12 +17,14 @@ def snapshot(runner, seconds):
 
 def inherit(model, data):
     actor = model.actor_teacher_backbone
+    set_filter(model, data.get("action_filter"))
     actor.load_state_dict(data["actor"], strict=True)
     actor.obs_normalizer.count = data["count"]
 
 
 def restore(runner, data):
     alg = runner.alg
+    set_filter(alg.actor_critic, data.get("action_filter"))
     alg.actor_critic.load_state_dict(data["model"], strict=True)
     alg.actor_critic.actor_teacher_backbone.obs_normalizer.count = data["count"]
     alg.actor_critic.critic_obs_normalizer.count = data["critic_count"]

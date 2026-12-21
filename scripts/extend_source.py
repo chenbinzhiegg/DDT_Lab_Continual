@@ -59,6 +59,10 @@ if __name__ == "__main__":
         command.extend(["--"+key, str(old[key])])
     if old["precision"]:
         command.append("--precision")
+    if old.get("refine"):
+        command.extend(["--refine-from", old["refine"]["path"]])
+    if old.get("action_filter"):
+        command.append("--damped")
     os.chdir(ROOT)
     print(dest, "续跑命令", *command, flush=True)
     os.execvp("bash", command)

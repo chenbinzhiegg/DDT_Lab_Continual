@@ -74,6 +74,7 @@ def main():
                         help="egg-dc 使用 EGG 历史平地训练的腿部直流电机参数，scaled-pd 缩小隐式腿部动作幅度")
     parser.add_argument("--precision", action="store_true", help="加强速度跟踪并降低动作探索噪声")
     parser.add_argument("--refine-from", type=Path, help="使用已训练的 scaled-pd 源策略微调动作头")
+    parser.add_argument("--damped", action="store_true", help="微调低速源策略，平滑腿部动作并补偿轮速变化")
     parser.add_argument("--freeze", action="store_true", help="A 追加冻结首层对照")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--envs", type=int, default=1024)
@@ -107,6 +108,11 @@ def main():
         digest = hashlib.sha256(ck.read_bytes()).hexdigest()
         cfg["refine"] = dict(path=str(ck.relative_to(ROOT)), sha256=digest)
         label += "_head_" + digest[:10]
+    if args.damped:
+        if not args.refine_from:
+            parser.error("--damped 需要 --refine-from")
+        cfg["action_filter"] = [0.25, -0.30]
+        label += "_damped"
     out = ROOT/"runs"/f"{label}_seed{args.seed}"
     print(out, " → ".join(stages))
     if args.dry_run:

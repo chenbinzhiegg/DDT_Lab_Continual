@@ -18,7 +18,12 @@ selection.add_argument("--iteration", type=int)
 selection.add_argument("--iterations", type=int, nargs="+", help="Replay multiple saved actors under the same conditions")
 parser.add_argument("--seeds", type=int, nargs="+", default=[10042, 10043, 10044])
 parser.add_argument("--speed", type=float, default=0.4)
+parser.add_argument("--smoothing", nargs="+", default=["0,0"],
+                    help="Previous-action weights leg,wheel (negative means phase lead, diagnostic only)")
 args = parser.parse_args()
+pairs = [tuple(map(float, pair.split(","))) for pair in args.smoothing]
+if any(len(pair) != 2 or not all(-0.5 <= x < 1 for x in pair) for pair in pairs):
+    parser.error("请输入 [-0.5,1) 范围内的腿、轮平滑系数")
 plan = json.loads((args.run / "plan.json").read_text())
 iterations = args.iterations or [plan["source"] if args.iteration is None else args.iteration]
 preflight()
@@ -54,7 +59,7 @@ def make_env(seed):
 
 
 @torch.inference_mode()
-def measure(env, model, seed, iteration):
+def measure(env, model, seed, iteration, leg, wheel):
     base = env.unwrapped
     data = base.scene["robot"].data
     manager = base.termination_manager
@@ -63,8 +68,10 @@ def measure(env, model, seed, iteration):
     obs = env.reset(seed=seed)[0]["policy"]
     alive = torch.ones(base.num_envs, device=base.device, dtype=torch.bool)
     errors = torch.zeros_like(alive, dtype=torch.float)
+    beta = obs.new_tensor([leg, leg, leg, wheel] * 2)
     failures = []
     heights = []
+    speeds = []
     compute = manager.compute
 
     def capture():
@@ -79,24 +86,33 @@ def measure(env, model, seed, iteration):
     manager.compute = capture
     try:
         for i in range(250):
-            batch, _, term, timeout, _ = env.step(model.act_inference(obs))
+            action = model.act_inference(obs)
+            if leg or wheel:
+                action = torch.lerp(action, obs[:, -1, -8:], beta)
+            batch, _, term, timeout, _ = env.step(action)
             obs = batch["policy"]
             v = data.root_lin_vel_b[:, 0]
             alive &= ~(term | timeout) & torch.isfinite(v)
             if i >= 50:
                 errors += torch.where(alive, (v-args.speed).abs(), 0.)
+                speeds.append(v.clone())
                 heights.append(data.root_pos_w[:, 2].clone())
     finally:
         manager.compute = compute
     errors /= 200
     records = torch.stack(failures)
     hits = records[records[:, :, 0].bool()][:, 1:]
-    result = dict(run=args.run.name, iteration=iteration, seed=seed, speed=args.speed,
+    result = dict(run=args.run.name, policy_filter=plan.get("action_filter"), smoothing=[leg, wheel], iteration=iteration, seed=seed, speed=args.speed,
                   trials=base.num_envs, survivors=int(alive.sum()), contacts=len(hits),
                   success=int((alive & (errors <= 0.2*args.speed)).sum()),
                   mae=float(errors[alive].mean()) if alive.any() else None,
                   survivor_height_m=float(torch.stack(heights)[:, alive].mean()) if alive.any() else None,
                   threshold_N=params["threshold"])
+    if alive.any():
+        vx = torch.stack(speeds)[:, alive]
+        result.update(mean_speed=vx.mean().item(), within_trial_std=vx.std(dim=0).mean().item(),
+                      trial_speed_std=vx.mean(dim=0).std(unbiased=False).item(),
+                      median_mae=errors[alive].median().item())
     if len(hits):
         for label, values in zip(("height_m", "tilt_deg", "peak_force_N"), hits.T):
             result[label] = [float(values.min()), float(values.quantile(.5)), float(values.max())]
@@ -114,7 +130,8 @@ try:
             assert ck["iteration"] == iteration
             inherit(model, ck)
             for seed in args.seeds:
-                measure(env, model, seed, iteration)
+                for pair in pairs:
+                    measure(env, model, seed, iteration, *pair)
     finally:
         env.close()
 finally:

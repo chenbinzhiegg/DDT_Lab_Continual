@@ -56,3 +56,33 @@ def refine_head(alg):
 
 def _keep_eval(module, inputs):
     module.eval()
+
+
+def configure_damping(cfg, rc):
+    # Penalize body oscillation during the final low-speed policy update.
+    cfg.rewards.ang_vel_xy_l2.weight = -0.2
+    cfg.rewards.lin_vel_z_l2.weight = -4.
+    rc["policy"]["init_noise_std"] = 0.075
+    rc["algorithm"]["learning_rate"] = 1e-6
+
+
+def _filter_mean(actor, inputs, mean):
+    # Last 8 proprioceptive entries are the previously applied action. Isaac
+    # clears them at reset, so the filter has no separate state to synchronize.
+    previous = inputs[0][:, -8:]
+    return mean.lerp(previous, actor.previous_action_weight)
+
+
+def set_filter(model, weights):
+    """Apply the same action mean to PPO sampling, likelihoods and inference."""
+    actor = model.actor_teacher_backbone
+    if hasattr(actor, "_filter_handle"):
+        actor._filter_handle.remove()
+        del actor._filter_handle
+        del actor.previous_action_weight
+    if weights is not None:
+        leg, wheel = weights
+        beta = next(actor.parameters()).new_tensor([leg, leg, leg, wheel] * 2)
+        actor.register_buffer("previous_action_weight", beta, persistent=False)
+        actor._filter_handle = actor.register_forward_hook(_filter_mean)
+    actor.filter_weights = weights

@@ -74,6 +74,24 @@ class Test(unittest.TestCase):
         self.assertTrue(c.alg.optimizer.state)
         update(c)
 
+    def test_action_filter(self):
+        from locomotion import set_filter
+        r = make(0)
+        model = r.alg.actor_critic.eval()
+        obs = torch.randn(8,10,31)
+        raw = model.act_inference(obs)
+        expected = raw.lerp(obs[:,-1,-8:], torch.tensor([.25,.25,.25,-.3]*2))
+        for _ in range(2):
+            set_filter(model, [.25,-.3])
+        model.update_distribution(obs)
+        torch.testing.assert_close(model.action_mean, expected)
+        dst = make(0)
+        inherit(dst.alg.actor_critic, snapshot(r, 1.))
+        torch.testing.assert_close(dst.alg.actor_critic.eval().act_inference(obs), expected)
+        set_filter(model, None)
+        inherit(dst.alg.actor_critic, snapshot(r, 1.))
+        torch.testing.assert_close(dst.alg.actor_critic.act_inference(obs), raw)
+
     def test_refine(self):
         from locomotion import refine_head
         runner = make(0)
