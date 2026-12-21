@@ -69,6 +69,9 @@ def configure_damping(cfg, rc):
 def _filter_mean(actor, inputs, mean):
     # Last 8 proprioceptive entries are the previously applied action. Isaac
     # clears them at reset, so the filter has no separate state to synchronize.
+    if actor.previous_action_weight.numel() == 11:
+        from feedback import correct
+        return correct(inputs[0], mean, actor.previous_action_weight)
     previous = inputs[0][:, -8:]
     return mean.lerp(previous, actor.previous_action_weight)
 
@@ -81,8 +84,14 @@ def set_filter(model, weights):
         del actor._filter_handle
         del actor.previous_action_weight
     if weights is not None:
-        leg, wheel = weights
-        beta = next(actor.parameters()).new_tensor([leg, leg, leg, wheel] * 2)
+        if len(weights) == 2:
+            leg, wheel = weights
+            weights_tensor = [leg, leg, leg, wheel] * 2
+        elif len(weights) == 11:
+            weights_tensor = weights
+        else:
+            raise ValueError("Invalid D1H filter dimension")
+        beta = next(actor.parameters()).new_tensor(weights_tensor)
         actor.register_buffer("previous_action_weight", beta, persistent=False)
         actor._filter_handle = actor.register_forward_hook(_filter_mean)
     actor.filter_weights = weights

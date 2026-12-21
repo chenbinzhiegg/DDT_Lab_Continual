@@ -25,3 +25,16 @@ class TestLocomotion(unittest.TestCase):
         self.assertEqual((term.weight, term.params["std"]), (4.0, 0.2))
         self.assertEqual(rc["policy"]["init_noise_std"], 0.45)
         self.assertEqual(rc["algorithm"]["entropy_coef"], 0.001)
+
+    def test_calibration(self):
+        import torch
+        from feedback import correct, INITIAL
+        obs, mean = torch.randn(32, 33), torch.randn(32, 8)
+        base = torch.tensor(INITIAL)
+        expected = torch.lerp(mean, obs[:, -8:], torch.tensor([.25, .25, .25, -.30]*2))
+        torch.testing.assert_close(correct(obs, mean, base), expected)
+        # Batched search and one exported controller must compute the same action.
+        params = torch.randn(32, len(base))
+        result = correct(obs, mean, params)
+        for i in range(32):
+            torch.testing.assert_close(result[i], correct(obs[i:i+1], mean[i:i+1], params[i])[0])

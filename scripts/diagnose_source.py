@@ -1,6 +1,5 @@
 """Read-only D1H source replay. Capture first failures before Isaac auto-reset."""
 import argparse
-import importlib
 import json
 import os
 from pathlib import Path
@@ -24,38 +23,17 @@ args = parser.parse_args()
 pairs = [tuple(map(float, pair.split(","))) for pair in args.smoothing]
 if any(len(pair) != 2 or not all(-0.5 <= x < 1 for x in pair) for pair in pairs):
     parser.error("请输入 [-0.5,1) 范围内的腿、轮平滑系数")
-plan = json.loads((args.run / "plan.json").read_text())
+manifest = args.run / "calibration.json"
+plan = json.loads((manifest if manifest.is_file() else args.run/"plan.json").read_text())
 iterations = args.iterations or [plan["source"] if args.iteration is None else args.iteration]
 preflight()
 from isaaclab.app import AppLauncher
 
 launcher = AppLauncher(headless=True, device="cuda:0")
-import gymnasium as gym
 import torch
-from locomotion import configure_legs, configure_tracking
+from scripts.source_env import make_env
 from ddt_lab.algorithms.np3o import OnConstraintPolicyRunner, IsaacLabNP3OWrapper
 from transfer import inherit, read
-
-
-def make_env(seed):
-    key = "DDT-Velocity-Flat-D1H-v0"
-    entries = gym.spec(key).kwargs
-    cfg = entries["env_cfg_entry_point"]()
-    cfg.scene.num_envs, cfg.seed, cfg.sim.device = 64, seed, "cuda:0"
-    # Mirror worker.config for a flat deterministic probe, including old implicit runs.
-    configure_legs(cfg, plan.get("legs", "implicit"))
-    cmd = cfg.commands.base_velocity
-    cmd.debug_vis = False
-    cmd.rel_heading_envs = cmd.rel_standing_envs = 0.
-    cmd.ranges.lin_vel_y = cmd.ranges.ang_vel_z = (0., 0.)
-    cmd.ranges.lin_vel_x = (args.speed, args.speed)
-    cfg.observations.policy.enable_corruption = False
-    cfg.events.push_robot = cfg.events.base_external_force_torque = None
-    mod, attr = entries["np3o_cfg_entry_point"].split(":")
-    rc = getattr(importlib.import_module(mod), attr)()
-    if plan.get("precision"):
-        configure_tracking(cfg, rc)
-    return gym.make(key, cfg=cfg), rc
 
 
 @torch.inference_mode()
@@ -120,7 +98,7 @@ def measure(env, model, seed, iteration, leg, wheel):
 
 
 try:
-    env, rc = make_env(args.seeds[0])
+    env, rc = make_env(plan, args.seeds[0], args.speed)
     try:
         runner = OnConstraintPolicyRunner(IsaacLabNP3OWrapper(env, device="cuda:0"), rc,
                                           log_dir=None, device="cuda:0")
@@ -129,6 +107,7 @@ try:
             ck = read(args.run / "source" / f"model_{iteration}.pt")
             assert ck["iteration"] == iteration
             inherit(model, ck)
+            plan["action_filter"] = ck.get("action_filter")
             for seed in args.seeds:
                 for pair in pairs:
                     measure(env, model, seed, iteration, *pair)
