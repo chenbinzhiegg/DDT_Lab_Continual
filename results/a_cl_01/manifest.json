@@ -1,0 +1,195 @@
+{
+  "experiment": "A-CL-01",
+  "status": "completed",
+  "created_at": "2026-12-21T20:41:58.248844+08:00",
+  "machine": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "environment": {
+    "python": "/home/egg/miniconda3/envs/env_isaaclab/bin/python",
+    "python_version": "3.11.17",
+    "torch": "2.7.0+cu128",
+    "cuda": "12.8",
+    "ddt_lab": "/home/egg/DDT_ALL/DDT_Lab_Continual/source/ddt_lab",
+    "model_dir": "/home/egg/DDT_ALL/DDT_Lab_EGG/ddt_ros2_control/urdfs"
+  },
+  "git": {
+    "head": "a77a887412f75437a1e658277c736d81904a23fb",
+    "pre_run_status": [
+      " M AI_TODO.md",
+      " M HANDOFF.md"
+    ],
+    "final_status": [
+      " M AI_TODO.md",
+      " M HANDOFF.md",
+      "?? results/a_cl_01/",
+      "?? scripts/audit_a_cl_01.py"
+    ],
+    "committed": false
+  },
+  "code_digest": "32c113c322e098377c82ca63e614af7f0ab7fd484478d09c48b9e9310f5c3f09",
+  "source": {
+    "path": "runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt",
+    "sha256": "4bee4bd1556d0529f133f774f6bac889a2c51efb6b3e2120de92c326840f1c42",
+    "seconds": 1480.3000900600018
+  },
+  "assets": {
+    "d1h_description/urdf/robot.urdf": {
+      "sha256": "2f97379aa00cb90201a2c5c79b35ef0414d0f17e0811ff37c45ccd3a07aa83ae",
+      "verified": true
+    },
+    "d1h_description/meshes/base_link.STL": {
+      "sha256": "0b848ef34265999012b8ea3b86b1aa56c7400f24d098f1fe634b18da20611ac5",
+      "verified": true
+    },
+    "d1h_description/meshes/face_link.STL": {
+      "sha256": "9ef9437e09a54d06ad4843254d0e54dd72655440b4e7c35873bbe7626b6b8be9",
+      "verified": true
+    },
+    "d1h_description/meshes/locking.STL": {
+      "sha256": "bde0eb6d89331987f7bcd890c75020c5eb9b101775064d1940f44367f6d31ffd",
+      "verified": true
+    },
+    "d1h_description/meshes/l_hip.STL": {
+      "sha256": "5a5ed99b07c3d64953bc4c3c28c02b85e963bcf2bc8d6d05686d5546b29d7d9f",
+      "verified": true
+    },
+    "d1h_description/meshes/l_thigh.STL": {
+      "sha256": "cab4d3a8298422490cd21ccd5523974714388d467ff9059e55c99db6b30aa67b",
+      "verified": true
+    },
+    "d1h_description/meshes/l_calf.STL": {
+      "sha256": "d9303ef30746cd515ebce1a3e8494c650b149f9f173a25424ca7d696fc1c51e5",
+      "verified": true
+    },
+    "d1h_description/meshes/l_foot.STL": {
+      "sha256": "c49675e56a6de5c54635f614a8b3a83e4a4256bb82051cd78751176f7f25dc3b",
+      "verified": true
+    },
+    "d1h_description/meshes/r_hip.STL": {
+      "sha256": "7efa364fc8546b6a8dbaecc28e15cfd5ac26884b07275b7d7b19cd140b2b7c15",
+      "verified": true
+    },
+    "d1h_description/meshes/r_thigh.STL": {
+      "sha256": "6a1de729b14bb10ba8c9bfd6702369b33cfa2cea64c0c641c25f1519d4ed5b26",
+      "verified": true
+    },
+    "d1h_description/meshes/r_calf.STL": {
+      "sha256": "2d5cb945dc30139c0089f5d614ad8072801a098ff0c786b65796a191c20f4b67",
+      "verified": true
+    },
+    "d1h_description/meshes/r_foot.STL": {
+      "sha256": "d83aa411ad74797c1c23bac3fbd0cf458930b524032d057bc41fcab1669cdf92",
+      "verified": true
+    }
+  },
+  "cpu_tests": "13/13 passed",
+  "isaac_smoke": "existing strict protocol smoke reused; not rerun",
+  "commands": {
+    "transfer": "python -u scripts/a_ablation.py train --variant bn_lr --command-min 0.5 --steps 480 --interval 60 --seed 43",
+    "pnn": "python -u scripts/a_ablation.py train --variant bn_lr --command-min 0.5 --pnn-rank 4 --lateral-rank 4 --steps 480 --interval 60 --seed 43",
+    "validate": "python -u scripts/a_ablation.py validate --run <run> --eval-seed <10201|10202|10203> --checkpoints 360 420 480"
+  },
+  "training": {
+    "transfer": {
+      "start": "2026-12-21T20:11:41+08:00",
+      "end": "2026-12-21T20:18:05+08:00",
+      "wall_seconds": 384.0,
+      "target_net_seconds": 287.6984887380022,
+      "source_plus_target_seconds": 1767.998578798004
+    },
+    "pnn_r4": {
+      "start": "2026-12-21T20:18:18+08:00",
+      "end": "2026-12-21T20:26:17+08:00",
+      "wall_seconds": 479.0,
+      "target_net_seconds": 359.17054717400606,
+      "source_plus_target_seconds": 1839.4706372340079
+    }
+  },
+  "evaluations": [
+    {
+      "method": "transfer",
+      "eval_seed": 10201,
+      "log": "runs/a_cl_01_logs/a_bn_lr_480_60_seed43_min0.5_10201.log",
+      "start": "2026-12-21T20:26:53+08:00",
+      "end": "2026-12-21T20:27:44+08:00",
+      "wall_seconds": 51.0
+    },
+    {
+      "method": "transfer",
+      "eval_seed": 10202,
+      "log": "runs/a_cl_01_logs/a_bn_lr_480_60_seed43_min0.5_10202.log",
+      "start": "2026-12-21T20:28:07+08:00",
+      "end": "2026-12-21T20:28:59+08:00",
+      "wall_seconds": 52.0
+    },
+    {
+      "method": "transfer",
+      "eval_seed": 10203,
+      "log": "runs/a_cl_01_logs/a_bn_lr_480_60_seed43_min0.5_10203.log",
+      "start": "2026-12-21T20:28:59+08:00",
+      "end": "2026-12-21T20:29:48+08:00",
+      "wall_seconds": 49.0
+    },
+    {
+      "method": "pnn_r4",
+      "eval_seed": 10201,
+      "log": "runs/a_cl_01_logs/a_bn_lr_480_60_seed43_pnn_r4_l4_min0.5_10201.log",
+      "start": "2026-12-21T20:29:48+08:00",
+      "end": "2026-12-21T20:30:43+08:00",
+      "wall_seconds": 55.0
+    },
+    {
+      "method": "pnn_r4",
+      "eval_seed": 10202,
+      "log": "runs/a_cl_01_logs/a_bn_lr_480_60_seed43_pnn_r4_l4_min0.5_10202.log",
+      "start": "2026-12-21T20:30:43+08:00",
+      "end": "2026-12-21T20:31:42+08:00",
+      "wall_seconds": 59.0
+    },
+    {
+      "method": "pnn_r4",
+      "eval_seed": 10203,
+      "log": "runs/a_cl_01_logs/a_bn_lr_480_60_seed43_pnn_r4_l4_min0.5_10203.log",
+      "start": "2026-12-21T20:31:42+08:00",
+      "end": "2026-12-21T20:32:37+08:00",
+      "wall_seconds": 55.0
+    }
+  ],
+  "runs": {
+    "transfer": {
+      "path": "runs/a_bn_lr_480_60_seed43_min0.5",
+      "plan_sha256": "8622bde2c6b8720b1ed0ee6f5852e352c1454ba723eae449311a47e24cfb37b5",
+      "model_480_sha256": "4496b78af0500c6b0cf4cbe1fb217fc754f140d82e32eb9b572a0600d0fa699b",
+      "trainable": 615687,
+      "actor_trainable": 230395,
+      "actor_total": 230395,
+      "interactions": 11796480
+    },
+    "pnn_r4": {
+      "path": "runs/a_bn_lr_480_60_seed43_pnn_r4_l4_min0.5",
+      "plan_sha256": "59abc8b1d2c202d93d1012302de94e5bdf229f9395269fccf7385ffa98bfbac3",
+      "model_480_sha256": "2d384f24af314924cbb1d9f5637ea5796cdda868c1ed21c9b8cdac47fe7c7757",
+      "trainable": 406034,
+      "actor_trainable": 20742,
+      "actor_total": 481532,
+      "interactions": 11796480
+    }
+  },
+  "interruptions": [],
+  "deviations": [
+    "None; both groups trained continuously from iteration 0 to 480."
+  ],
+  "audit": {
+    "checkpoint_audit": "results/a_cl_01/checkpoint_audit.json",
+    "status": "passed",
+    "validations": 6,
+    "json_csv_consistency": true,
+    "validation_weight_hashes": true
+  },
+  "limitations": [
+    "Single additional training seed; cannot isolate restart effects or LoRA causality.",
+    "Simulation only; no real-robot validation."
+  ]
+}
