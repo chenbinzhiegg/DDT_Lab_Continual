@@ -13,12 +13,14 @@ from study import preflight
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("run", type=Path)
-parser.add_argument("--iteration", type=int)
+selection = parser.add_mutually_exclusive_group()
+selection.add_argument("--iteration", type=int)
+selection.add_argument("--iterations", type=int, nargs="+", help="Replay multiple saved actors under the same conditions")
 parser.add_argument("--seeds", type=int, nargs="+", default=[10042, 10043, 10044])
 parser.add_argument("--speed", type=float, default=0.4)
 args = parser.parse_args()
 plan = json.loads((args.run / "plan.json").read_text())
-iteration = plan["source"] if args.iteration is None else args.iteration
+iterations = args.iterations or [plan["source"] if args.iteration is None else args.iteration]
 preflight()
 from isaaclab.app import AppLauncher
 
@@ -52,7 +54,7 @@ def make_env(seed):
 
 
 @torch.inference_mode()
-def measure(env, model, seed):
+def measure(env, model, seed, iteration):
     base = env.unwrapped
     data = base.scene["robot"].data
     manager = base.termination_manager
@@ -107,11 +109,12 @@ try:
         runner = OnConstraintPolicyRunner(IsaacLabNP3OWrapper(env, device="cuda:0"), rc,
                                           log_dir=None, device="cuda:0")
         model = runner.alg.actor_critic.eval()
-        ck = read(args.run / "source" / f"model_{iteration}.pt")
-        assert ck["iteration"] == iteration
-        inherit(model, ck)
-        for seed in args.seeds:
-            measure(env, model, seed)
+        for iteration in iterations:
+            ck = read(args.run / "source" / f"model_{iteration}.pt")
+            assert ck["iteration"] == iteration
+            inherit(model, ck)
+            for seed in args.seeds:
+                measure(env, model, seed, iteration)
     finally:
         env.close()
 finally:

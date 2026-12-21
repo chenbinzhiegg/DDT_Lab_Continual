@@ -23,3 +23,36 @@ def configure_tracking(cfg, rc):
     cfg.rewards.track_lin_vel_xy_exp.params["std"] = 0.2
     rc["policy"]["init_noise_std"] = 0.45
     rc["algorithm"]["entropy_coef"] = 0.001
+
+
+def configure_refinement(cfg, rc):
+    """Only for low-speed fine-tuning. Keep dynamics, resets and testing intact."""
+    cfg.rewards.track_lin_vel_xy_exp.params["std"] = 0.12
+    rc["policy"].update(imi_flag=False, init_noise_std=0.12)
+    rc["algorithm"].update(schedule="fixed", learning_rate=3e-6, entropy_coef=0.)
+    # Reduce observation noise for the final tracking phase. No change to eval.
+    for key in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel"):
+        noise = getattr(cfg.observations.policy, key).noise
+        if noise is not None:
+            noise.n_min *= 0.25
+            noise.n_max *= 0.25
+
+
+def refine_head(alg):
+    import torch
+    model = alg.actor_critic
+    actor = model.actor_teacher_backbone
+    actor.requires_grad_(False)
+    actor.actor.requires_grad_(True)
+    model.std.requires_grad_(False)
+    # Runner.learn calls train() recursively. Keep source statistics fixed.
+    actor.register_forward_pre_hook(_keep_eval)
+    head = list(actor.actor.parameters())
+    head_ids = {id(x) for x in head}
+    other = [p for p in model.parameters() if p.requires_grad and id(p) not in head_ids]
+    alg.optimizer = torch.optim.Adam([{"params": head, "lr": alg.learning_rate},
+                                      {"params": other, "lr": 3e-4}])
+
+
+def _keep_eval(module, inputs):
+    module.eval()

@@ -24,6 +24,8 @@ def inspect_run(folder):
         flags.extend(["--legs", plan["legs"]])
     if plan.get("precision"):
         flags.append("--precision")
+    if plan.get("refine"):
+        flags.extend(["--refine-from", plan["refine"]["path"]])
     print("预算参数", *flags, "--seed", plan["seed"])
     print("原命令的 --suite / --freeze 请查 AI_TODO.md，plan.json 不保存这两项")
     for group in ("source","A_scratch","A_transfer","A_freeze","B_scratch","B_transfer"):

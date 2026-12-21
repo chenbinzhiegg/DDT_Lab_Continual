@@ -73,6 +73,7 @@ def main():
     parser.add_argument("--legs", choices=["implicit", "egg-dc", "scaled-pd"], default="implicit",
                         help="egg-dc 使用 EGG 历史平地训练的腿部直流电机参数，scaled-pd 缩小隐式腿部动作幅度")
     parser.add_argument("--precision", action="store_true", help="加强速度跟踪并降低动作探索噪声")
+    parser.add_argument("--refine-from", type=Path, help="使用已训练的 scaled-pd 源策略微调动作头")
     parser.add_argument("--freeze", action="store_true", help="A 追加冻结首层对照")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--envs", type=int, default=1024)
@@ -95,6 +96,17 @@ def main():
     cfg["legs"] = args.legs
     cfg["precision"] = args.precision
     label += "_" + args.legs + ("_precision" if args.precision else "")
+    if args.refine_from:
+        ck = args.refine_from.resolve()
+        parent = ck.parent.parent
+        base = json.loads((parent/"plan.json").read_text())
+        if (ck.parent.name != "source" or parent.parent != ROOT/"runs" or base["smoke"]
+                or base.get("legs") != "scaled-pd" or not base.get("precision")
+                or args.legs != "scaled-pd" or not args.precision):
+            parser.error("微调需要本仓库的正式源策略和 --legs scaled-pd --precision")
+        digest = hashlib.sha256(ck.read_bytes()).hexdigest()
+        cfg["refine"] = dict(path=str(ck.relative_to(ROOT)), sha256=digest)
+        label += "_head_" + digest[:10]
     out = ROOT/"runs"/f"{label}_seed{args.seed}"
     print(out, " → ".join(stages))
     if args.dry_run:

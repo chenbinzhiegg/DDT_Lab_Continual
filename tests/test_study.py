@@ -74,6 +74,29 @@ class Test(unittest.TestCase):
         self.assertTrue(c.alg.optimizer.state)
         update(c)
 
+    def test_refine(self):
+        from locomotion import refine_head
+        runner = make(0)
+        alg = runner.alg
+        alg.imi_flag = False
+        alg.schedule = "fixed"
+        alg.learning_rate = 3e-6
+        refine_head(alg)
+        model = alg.actor_critic.train()
+        actor = model.actor_teacher_backbone
+        before = {k:v.clone() for k,v in actor.state_dict().items()}
+        count = actor.obs_normalizer.count
+        update(runner)
+        self.assertEqual(count, actor.obs_normalizer.count)
+        self.assertFalse(model.std.requires_grad)
+        changed = [k for k,v in actor.state_dict().items() if not torch.equal(before[k], v)]
+        self.assertTrue(changed)
+        self.assertTrue(all(k.startswith("actor.") for k in changed))
+        other = make(0)
+        refine_head(other.alg)
+        restore(other, snapshot(runner, 12.))
+        self.assertEqual([g["lr"] for g in other.alg.optimizer.param_groups], [3e-6,3e-4])
+
     def test_plan(self):
         self.assertEqual(plan("source",False),["source","eval_source"])
         self.assertEqual(plan("D",False),["source","A_scratch","A_transfer","eval_A","B_scratch","B_transfer","eval_B"])

@@ -58,6 +58,9 @@ def config():
     rc = getattr(importlib.import_module(mod), attr)()
     if plan.get("precision"):
         configure_tracking(cfg, rc)
+    if name == "source" and plan.get("refine"):
+        from locomotion import configure_refinement
+        configure_refinement(cfg, rc)
     rc["runner"]["save_interval"] = plan["interval"]
     return key, cfg, rc
 
@@ -75,9 +78,22 @@ def train(runner, folder):
     total = plan["source" if name == "source" else "steps"]
     saved = checkpoints(folder)
     runner.elapsed = 0.
+    refining = name == "source" and plan.get("refine")
+    if refining:
+        from locomotion import refine_head
+        refine_head(runner.alg)
     if saved:
         runner.elapsed = restore(runner, read(saved[-1]))
         print("恢复训练", saved[-1])
+    elif refining:
+        import hashlib
+        ck = ROOT / refining["path"]
+        if hashlib.sha256(ck.read_bytes()).hexdigest() != refining["sha256"]:
+            raise ValueError("源策略文件已更改")
+        parent = read(ck)
+        inherit(model, parent)
+        runner.elapsed = parent["seconds"]
+        print("微调源策略", ck, parent["iteration"])
     elif mode != "scratch":
         inherit(model, read(out/"source"/f"model_{plan['source']}.pt"))
     if mode == "freeze":
@@ -92,7 +108,7 @@ def train(runner, folder):
     final = read(folder/f"model_{total}.pt")
     if final["iteration"] != total:
         raise ValueError("checkpoint iteration mismatch")
-    write_json(out/(name+".json"), dict(task=task, mode=mode, seconds=final["seconds"],
+    write_json(out/(name+".json"), dict(task=task, mode="refine" if refining else mode, seconds=final["seconds"],
                trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
                actor_trainable=sum(p.numel() for p in model.actor_teacher_backbone.parameters() if p.requires_grad),
                iterations=total, resumed=bool(saved)))
