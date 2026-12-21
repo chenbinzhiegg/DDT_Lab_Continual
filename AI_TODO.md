@@ -2,9 +2,9 @@
 
 ## 当前交接卡（每轮更新这里）
 
-- **下一步**　已停机就绪，不再自动启动。先 python3 scripts/status.py。0.4 m/s 已稳定达标，0.2 仍不足。若继续 A/B，先设计同等反馈对照，明确迁移的是 Actor 加反馈。校准权重只含策略，需 transfer.inherit 加载，不能直接恢复优化器。
+- **下一步**　新版 A、B 已完成，未安排补充实验。开机先按 AGENTS.md 核对进程，查看 [新版对照结果](results/e1024_s80_t480_i120_scaled-pd_precision_shared_4bee4bd155_seed42/summary.md)。建议先分析 A 前 120 轮的退化。
 - **目标**　四天内优先拿到一组可解释的 D1H 迁移对照。方案 D 先 A 后 B。A 扩展速度范围，B 保持低速并改为崎岖地形。先保证基本对照，暂不加 LoRA、旋转跳跃、世界模型。
-- **进度**　2026-12-21 13:15 Legion，原 3600 轮已完成。推荐 runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt，配套 562abaa，使用 scaled-pd。五个新测试种子下 0.4 m/s 达标 318/320。详见 [验收数据](results/source_diagnosis/validation.csv)。无在跑任务。
+- **进度**　2026-12-21 13:52 CST Legion，运行版本 50ef906，GPU 已释放。固定反馈只比较 Actor 初始化，A 高速达标率均为 0%，B 崎岖随机 0%、迁移 25%。单训练种子，真机未验证。
 - **依赖**　原 Linux 的 env_isaaclab、CUDA、同级 DDT_Lab_EGG/ddt_ros2_control/urdfs。Git 不携带这些资源，也不携带训练检查点。
 - **组会主问题**　与随机初始化相比，复用低速 Actor 在相同目标训练预算下能否更早达标？回测低速是否退化？参考 [Continual Humanoid Motion Learning](https://arxiv.org/abs/2610.04231)，本项目仅验证初始化收益。
 
@@ -61,3 +61,12 @@ bash run.sh 2>&1 | tee "runs/D-$(date +%Y%m%d-%H%M%S).log"
 - ca2323a、46c825b｜从原第 2000 轮另开冻结编码器的微调，runs/src-head.log 和 src-damped.log。前者 1200 轮达标 32/64。后者加入腿部平滑与轮速补偿，初始 53/64，800 轮降至 29/64，未采用。短跑和复测分别见 runs/smoke*、runs/src-holdout.log。
 - 562abaa｜env_isaaclab 下 python scripts/calibrate_source.py runs/e1024_s3600_t600_i200_scaled-pd_precision_seed42/source/model_2000.pt，先 --smoke 后正式运行。冻结第 2000 轮 Actor，在 2048 环境随机指令 0–0.5 m/s 上用交叉熵法优化 11 个反馈参数，seed 742，80 轮。训练使用无观测噪声、无推搡和外力的平地配置，保留初始状态、质量和摩擦等随机化。日志 runs/src-cal.log、runs/src-validation.log。Actor 权重单独使用会丢失反馈。CPU 11/11，Isaac 验收 48 条，单一训练种子，真机未验证。
 - 验收命令 python scripts/diagnose_source.py runs/calibrate_r80_25c91dd793_seed742 --iterations 60 70 80 --seeds 10042。标准 0.4 m/s 三次均为 64/64。独立种子 10201–10205 各自单独启动仿真，原 2000、3600 轮分别 201、129/320，校准 0、60、70、80 轮分别 268、318、317、318/320。末轮 0.2、0.3、0.4、0.5 m/s 均存活 320/320，达标 183、295、318、317/320。13:15 确认进程与 GPU 已释放。
+
+### 2026-12-21 新版 A/B，反馈固定
+
+- Legion，代码 50ef906，tmux src-ab，日志 runs/src-ab.log。运行 `bash run.sh --calibrated runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt --steps 480 --interval 120`，先加 --smoke 验证，再执行正式命令。runs/e1024_s80_t480_i120_scaled-pd_precision_shared_4bee4bd155_seed42/，A 阶段保留于 stage_A/。为在 14 点前结束，四组统一用 1024 环境、480 轮、间隔 120，训练种子 42，测试 10042。与旧 600 轮实验的任务配置不同。无额外训练。13:52 进程、tmux 已退出。
+- 两种初始化均使用 scaled-pd、precision 和相同 11 个固定反馈参数。随机组也使用了低速训练所得反馈，不能视为完全无先验。迁移组额外继承第 2000 轮 Actor 和观测统计量。校准 80 轮的导入文件在报告中记为 source 80。两组总时间均含相同源训练和校准成本 24.67 分钟，不含启动、评估与调参试验。
+- CPU 12/12，短跑、正式 `python scripts/audit_transfer.py runs/e1024_s80_t480_i120_scaled-pd_precision_shared_4bee4bd155_seed42 --final` 通过。20 个目标存档参数有限，固定反馈一致，同任务初始 Critic、噪声与环境相同，优化器均为空。43 条评估与 JSON 一致。无组在目标任务达到 70%。每项 64 回合，按第 0、120、240、360、480 轮排列。
+- A 高速达标数随机全零，迁移 33、0、0、0、0。末轮存活 14/64 和 64/64，存活者 MAE 1.687 和 1.220 m/s。迁移低速从 63 降至 10，随机末轮 0。含源分别 29.74、29.51 分钟。
+- B 崎岖达标数随机全零，迁移 2、7、1、9、16。末轮存活 0/64 和 46/64，存活者 MAE 缺失和 0.129 m/s。迁移低速从 64 降至 37，随机末轮 0。含源分别 33.37、33.39 分钟。
+- 相同 Actor 在独立源评估与迁移第 0 轮的低速或崎岖达标数相差至多 1 个回合，权重核验一致。比较退化采用各自第 0 轮。仅说明本次预算内的趋势。

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="48" y="40" font-size="22">D1H · seed 42 · 固定指令评估 · 达标率</text>
+<text x="54" y="92">平地低速 · 0.4 m/s</text>
+<path d="M54 340h258" stroke="#d1d6dc"/><text x="14" y="344" font-size="12">0%</text>
+<path d="M54 286h258" stroke="#d1d6dc"/><text x="14" y="290" font-size="12">25%</text>
+<path d="M54 232h258" stroke="#d1d6dc"/><text x="14" y="236" font-size="12">50%</text>
+<path d="M54 178h258" stroke="#d1d6dc"/><text x="14" y="182" font-size="12">75%</text>
+<path d="M54 124h258" stroke="#d1d6dc"/><text x="14" y="128" font-size="12">100%</text>
+<text x="54" y="367" font-size="13">0</text><text x="239" y="367" font-size="13">480 迭代</text>
+<polyline points="54.0,340.0 118.5,340.0 183.0,340.0 247.5,340.0 312.0,340.0" fill="none" stroke="#ae4b24" stroke-width="3" />
+<text x="54" y="398" fill="#ae4b24" font-size="14">A_scratch</text>
+<polyline points="54.0,127.375 118.5,340.0 183.0,340.0 247.5,340.0 312.0,306.25" fill="none" stroke="#007c75" stroke-width="3" />
+<text x="184" y="398" fill="#007c75" font-size="14">A_transfer</text>
+<polyline points="54.0,340.0 118.5,340.0 183.0,340.0 247.5,340.0 312.0,340.0" fill="none" stroke="#ae4b24" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="54" y="420" fill="#ae4b24" font-size="14">B_scratch</text>
+<polyline points="54.0,124.0 118.5,289.375 183.0,329.875 247.5,225.25 312.0,215.125" fill="none" stroke="#007c75" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="184" y="420" fill="#007c75" font-size="14">B_transfer</text>
+<text x="374" y="92">平地高速 · 1.2 m/s</text>
+<path d="M374 340h258" stroke="#d1d6dc"/><text x="334" y="344" font-size="12">0%</text>
+<path d="M374 286h258" stroke="#d1d6dc"/><text x="334" y="290" font-size="12">25%</text>
+<path d="M374 232h258" stroke="#d1d6dc"/><text x="334" y="236" font-size="12">50%</text>
+<path d="M374 178h258" stroke="#d1d6dc"/><text x="334" y="182" font-size="12">75%</text>
+<path d="M374 124h258" stroke="#d1d6dc"/><text x="334" y="128" font-size="12">100%</text>
+<text x="374" y="367" font-size="13">0</text><text x="559" y="367" font-size="13">480 迭代</text>
+<polyline points="374.0,340.0 438.5,340.0 503.0,340.0 567.5,340.0 632.0,340.0" fill="none" stroke="#ae4b24" stroke-width="3" />
+<text x="374" y="398" fill="#ae4b24" font-size="14">A_scratch</text>
+<polyline points="374.0,228.625 438.5,340.0 503.0,340.0 567.5,340.0 632.0,340.0" fill="none" stroke="#007c75" stroke-width="3" />
+<text x="504" y="398" fill="#007c75" font-size="14">A_transfer</text>
+<text x="694" y="92">崎岖低速 · 0.4 m/s</text>
+<path d="M694 340h258" stroke="#d1d6dc"/><text x="654" y="344" font-size="12">0%</text>
+<path d="M694 286h258" stroke="#d1d6dc"/><text x="654" y="290" font-size="12">25%</text>
+<path d="M694 232h258" stroke="#d1d6dc"/><text x="654" y="236" font-size="12">50%</text>
+<path d="M694 178h258" stroke="#d1d6dc"/><text x="654" y="182" font-size="12">75%</text>
+<path d="M694 124h258" stroke="#d1d6dc"/><text x="654" y="128" font-size="12">100%</text>
+<text x="694" y="367" font-size="13">0</text><text x="879" y="367" font-size="13">480 迭代</text>
+<polyline points="694.0,340.0 758.5,340.0 823.0,340.0 887.5,340.0 952.0,340.0" fill="none" stroke="#ae4b24" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="694" y="398" fill="#ae4b24" font-size="14">B_scratch</text>
+<polyline points="694.0,333.25 758.5,316.375 823.0,336.625 887.5,309.625 952.0,286.0" fill="none" stroke="#007c75" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="824" y="398" fill="#007c75" font-size="14">B_transfer</text>
+</svg>
