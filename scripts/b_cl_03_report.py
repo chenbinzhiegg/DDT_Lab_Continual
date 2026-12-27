@@ -102,6 +102,40 @@ def training():
     plt.close(fig)
 
 
+def feedback_plot(windows):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig,axes = plt.subplots(2,2,figsize=(10,6),sharex=True,sharey=True,layout="constrained")
+    labels = ["1","2–10","11–25","26–50","51–250"]
+    averages = []
+    for mode,axrow in zip(f.MODES,axes):
+        for sign,ax in zip((1,-1),axrow):
+            means = []
+            for step in (1,2,11,26,51):
+                part = [r for r in windows if r["mode"]==mode and r["first"]==step and r["delta"]==.05*sign]
+                n = sum(r["n"] for r in part)
+                result = dict(mode=mode,delta=.05*sign,first=step,n=n)
+                for key in list(part[0])[6:]:
+                    result[key] = sum(r[key]*r["n"] for r in part)/n
+                averages.append(result)
+                means.append(result)
+            ax.axhline(0,color="#888888",lw=.9)
+            ax.axhline(.05*sign,ls=":",color="#7a489e",label="Added offset")
+            for k,desc,c,m in [("raw","Actor","#086398","o"),("used","Correction","#00865e","s"),
+                               ("executed","Executed","#c44714","^")]:
+                ax.plot(labels,[r[k] for r in means],color=c,marker=m,label=desc)
+            ax.set_title(f"{mode.title()} / offset {sign*.05:+.2f}")
+            ax.grid(axis="y",alpha=.18)
+    handles,names = axes[0,0].get_legend_handles_labels()
+    fig.legend(handles,names,loc="outside upper center",ncol=4,frameon=False)
+    fig.supxlabel("Control steps (window means)")
+    fig.supylabel("Common wheel action change vs. zero offset")
+    fig.savefig(REPORT/"feedback.png",dpi=155)
+    plt.close(fig)
+    export("feedback_pooled.csv",averages)
+
+
 def feedback():
     windows,episodes,stats,audit = [],[],[],{}
     for seed in f.replay.SEEDS:
@@ -143,6 +177,7 @@ def feedback():
                     velocity=obs[:,:,0].mean(),wheel_rate=obs[:,:,4:6].mean(),
                     pitch_rms=np.sqrt(np.mean(sig[:,:,9]**2)),bottom_abs=sig[:,:,10].mean(),
                     **wave))
+    feedback_plot(windows)
     export("feedback_windows.csv",windows)
     export("feedback_episodes.csv",episodes)
     export("feedback_totals.csv",stats)

@@ -1,0 +1,9 @@
+seed,arm,task,counts,passed,ended
+42,control,rough,57/51/49,157,0
+42,control,flat,64/61/62,187,0
+42,course,rough,48/37/34,119,7
+42,course,flat,61/58/59,178,4
+43,course,rough,28/24/24,76,6
+43,course,flat,59/57/56,172,0
+43,control,rough,54/45/41,140,0
+43,control,flat,63/61/61,185,1

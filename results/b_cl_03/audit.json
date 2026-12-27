@@ -1,0 +1,338 @@
+{
+  "control_seed42": {
+    "info": {
+      "terrain": "c79cf9c87f0cc27919ccad551f1fe31e909dadc178d9b42e8b52dfaf220db189",
+      "tiles": [
+        24,
+        24,
+        24
+      ],
+      "iterations": 480,
+      "seconds": 522.7907544129994
+    },
+    "plan": {
+      "seed": 42,
+      "ablation": "bn_lr",
+      "calibrated": {
+        "path": "runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt",
+        "sha256": "4bee4bd1556d0529f133f774f6bac889a2c51efb6b3e2120de92c326840f1c42",
+        "seconds": 1480.3000900600018,
+        "iteration": 80,
+        "weights": [
+          0.2602844536304474,
+          -0.36499524116516113,
+          0.08904232829809189,
+          0.03882216289639473,
+          -0.23294849693775177,
+          0.570966899394989,
+          -0.1512654721736908,
+          0.016287099570035934,
+          -0.1139032319188118,
+          0.18508045375347137,
+          0.39935022592544556
+        ]
+      },
+      "code": "08b157eac6ffea7b3cfef470de8aacf83ce413f2231e71a9db0c7d5374b4af29",
+      "source": 80,
+      "steps": 480,
+      "interval": 60,
+      "speed": {
+        "flat": 0.5,
+        "fast": 1.5,
+        "rough": 0.5
+      },
+      "probe": {
+        "flat": 0.4,
+        "fast": 1.2,
+        "rough": 0.4
+      },
+      "envs": 1024,
+      "smoke": false,
+      "legs": "scaled-pd",
+      "precision": true,
+      "arm": "control",
+      "heights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "trainer": "956abf7094bf751fbe0c9723fb8464ca423846e9d13de657cb4a060c09646602",
+      "driver": "899f18e37a876f80d684a8afb290a8af535331b0d1ecd30aa2ee277e2c5e5c87"
+    },
+    "models": {
+      "model_0.pt": "d756166d66564e5d26435b75577df820cf7310407db8cb3a20f1d94b091bd5e3",
+      "model_60.pt": "03a94df4d8f710ba474f96dbe822a5e23d63319352b65986eba45c99eb3c366f",
+      "model_120.pt": "5f3c8961ea62c0ddf8b159bf23fc8ee51fc73d63f73221cc14205f52154206cb",
+      "model_180.pt": "332eb384fbed796e4af822ff66672fa8a14067bc5ec482eda058a2ef5bb12639",
+      "model_240.pt": "206556958a840cb3b0bdcb131d7d93c94ef8c2d3bd51559aaa989375b2fd0f8b",
+      "model_300.pt": "4178c8c31945f77ff3daea1e6d9724c64d889e892f83b3f71539a22114ee643c",
+      "model_360.pt": "dfb3698de83894f9d525e409e2b43a4671f9d03c0b25bcb3faa5b386b22165b8",
+      "model_420.pt": "57f4b663c4f388d087ee8002f93384c884565f3988d6b0757b6c876b48455469",
+      "model_480.pt": "bce70cdff47f0da4b7ea02290c811400354e41810d1916867ccad7ab13966c03"
+    },
+    "files": {
+      "control_seed42/test_rough_B_transfer.json": "d8d0d3a6e7dbbf1af47f17ecb04499d88b8a9b0ef5f75b75a746606395a3b419",
+      "validation/control_seed42_10201/test_rough_B_transfer.json": "de29019f47d497bfed3b20c734b4609c034d03d432c8f2f6ed2265f694ba41f3",
+      "validation/control_seed42_10202/test_rough_B_transfer.json": "a07541726e60c24ff05066e23193e803b52628fdcd767f1df26b3b75c4f090b3",
+      "validation/control_seed42_10203/test_rough_B_transfer.json": "6269de95b4c6af672f0dc028e8b06f6a1e2d982f4bd994e349ab56ff966ea64b",
+      "control_seed42/test_flat_B_transfer.json": "a6dca5b1acbc11ff30435e35fafb0360c0b3d5e8f876f4f86f4aa9619133d971",
+      "validation/control_seed42_10201/test_flat_B_transfer.json": "2fbf042405bf6eabd951be3a398e5af6cd7399d46bb315410eaeeb2d0e35d0ab",
+      "validation/control_seed42_10202/test_flat_B_transfer.json": "e32bfc028294cf6736f5ac8023415c4b7dcecb952631fbeef3cfaad149dee698",
+      "validation/control_seed42_10203/test_flat_B_transfer.json": "85617e7841f183151eb13f7b28fd90b07bad0bd06ac034580df3e1894468b5f3"
+    },
+    "full_middle": 162,
+    "full_last": 282
+  },
+  "course_seed42": {
+    "info": {
+      "terrain": "c79cf9c87f0cc27919ccad551f1fe31e909dadc178d9b42e8b52dfaf220db189",
+      "tiles": [
+        24,
+        24,
+        24
+      ],
+      "iterations": 480,
+      "seconds": 524.6125924600019
+    },
+    "plan": {
+      "seed": 42,
+      "ablation": "bn_lr",
+      "calibrated": {
+        "path": "runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt",
+        "sha256": "4bee4bd1556d0529f133f774f6bac889a2c51efb6b3e2120de92c326840f1c42",
+        "seconds": 1480.3000900600018,
+        "iteration": 80,
+        "weights": [
+          0.2602844536304474,
+          -0.36499524116516113,
+          0.08904232829809189,
+          0.03882216289639473,
+          -0.23294849693775177,
+          0.570966899394989,
+          -0.1512654721736908,
+          0.016287099570035934,
+          -0.1139032319188118,
+          0.18508045375347137,
+          0.39935022592544556
+        ]
+      },
+      "code": "08b157eac6ffea7b3cfef470de8aacf83ce413f2231e71a9db0c7d5374b4af29",
+      "source": 80,
+      "steps": 480,
+      "interval": 60,
+      "speed": {
+        "flat": 0.5,
+        "fast": 1.5,
+        "rough": 0.5
+      },
+      "probe": {
+        "flat": 0.4,
+        "fast": 1.2,
+        "rough": 0.4
+      },
+      "envs": 1024,
+      "smoke": false,
+      "legs": "scaled-pd",
+      "precision": true,
+      "arm": "course",
+      "heights": [
+        0.5,
+        0.75,
+        1.0
+      ],
+      "trainer": "956abf7094bf751fbe0c9723fb8464ca423846e9d13de657cb4a060c09646602",
+      "driver": "899f18e37a876f80d684a8afb290a8af535331b0d1ecd30aa2ee277e2c5e5c87"
+    },
+    "models": {
+      "model_0.pt": "d756166d66564e5d26435b75577df820cf7310407db8cb3a20f1d94b091bd5e3",
+      "model_60.pt": "b4b970c165c94971f6a31ea11e661e6b3c93d74010952374ebcb88d922e6d369",
+      "model_120.pt": "7464927ee432a94d4ea20292581ed66a95de2e57d970e5c7a1dc22091a036b82",
+      "model_180.pt": "2b84feaf08ae7cf26a5f4f3a4572d47fb86b633d0b3e65558f77eedec587b8f9",
+      "model_240.pt": "e864375d69d1ccd5af92746a41cbbc802c6475210dc30523e4e6bb7f8a95a374",
+      "model_300.pt": "c268c678a8b56e422bc98019aff168ab2e312bf2da9101c20d4355942f285551",
+      "model_360.pt": "11cb1083f8a17d98e95185757a3a7dbf1d7ae4de1d38da3fc6aa0cf3305ceb01",
+      "model_420.pt": "5e3e27b7f39b262bcd056f0708f60cf7c8e934c9ced0e8f3a0afdd8d09af9999",
+      "model_480.pt": "ce71bac79e41e6a90fa22d27a0cc23f4af2b2aad783e0f7647ac64e3a0214885"
+    },
+    "files": {
+      "course_seed42/test_rough_B_transfer.json": "f84dfdbf6f583212577782c1b50eb39e190d6abeee02da4a4b4500318c2726c6",
+      "validation/course_seed42_10201/test_rough_B_transfer.json": "93430fd55cddc08a30225cbe7853daccb40e6044d77330e2355afdb7cad2c2f6",
+      "validation/course_seed42_10202/test_rough_B_transfer.json": "2de2d28bdbca0efd71d26f1bc1d2a9d16c7722842077edce8c32ba46ba50a5df",
+      "validation/course_seed42_10203/test_rough_B_transfer.json": "6cf378f8a7d137665ed5cd17c128ee5cc1cc70b8a7b0d630056dbd6c1361f43a",
+      "course_seed42/test_flat_B_transfer.json": "805f8b72f0a6a021f26e5e04512ce26ed2013bef4fbbff8215cd9aa7e7310dfe",
+      "validation/course_seed42_10201/test_flat_B_transfer.json": "fe12c853a19abd1bd168a4024b4ba40f6f3b0fc591a5f8cb1bbbed14caac1080",
+      "validation/course_seed42_10202/test_flat_B_transfer.json": "bb22c16ae568f4411898ff52046931d9a14fce73c807e8e9a092850bf9bd32e6",
+      "validation/course_seed42_10203/test_flat_B_transfer.json": "be941e4b5d35a3b23bb33fb00c3da3e3f100c7f36c971b0f7c43d249831f6794"
+    },
+    "full_middle": 162,
+    "full_last": 282
+  },
+  "course_seed43": {
+    "info": {
+      "terrain": "5ff9ff625ce23fd7dfbea061a4447e400c442e26ce1e782985070f11f56e5f31",
+      "tiles": [
+        24,
+        24,
+        24
+      ],
+      "iterations": 480,
+      "seconds": 524.1690258060007
+    },
+    "plan": {
+      "seed": 43,
+      "ablation": "bn_lr",
+      "calibrated": {
+        "path": "runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt",
+        "sha256": "4bee4bd1556d0529f133f774f6bac889a2c51efb6b3e2120de92c326840f1c42",
+        "seconds": 1480.3000900600018,
+        "iteration": 80,
+        "weights": [
+          0.2602844536304474,
+          -0.36499524116516113,
+          0.08904232829809189,
+          0.03882216289639473,
+          -0.23294849693775177,
+          0.570966899394989,
+          -0.1512654721736908,
+          0.016287099570035934,
+          -0.1139032319188118,
+          0.18508045375347137,
+          0.39935022592544556
+        ]
+      },
+      "code": "08b157eac6ffea7b3cfef470de8aacf83ce413f2231e71a9db0c7d5374b4af29",
+      "source": 80,
+      "steps": 480,
+      "interval": 60,
+      "speed": {
+        "flat": 0.5,
+        "fast": 1.5,
+        "rough": 0.5
+      },
+      "probe": {
+        "flat": 0.4,
+        "fast": 1.2,
+        "rough": 0.4
+      },
+      "envs": 1024,
+      "smoke": false,
+      "legs": "scaled-pd",
+      "precision": true,
+      "arm": "course",
+      "heights": [
+        0.5,
+        0.75,
+        1.0
+      ],
+      "trainer": "956abf7094bf751fbe0c9723fb8464ca423846e9d13de657cb4a060c09646602",
+      "driver": "899f18e37a876f80d684a8afb290a8af535331b0d1ecd30aa2ee277e2c5e5c87"
+    },
+    "models": {
+      "model_0.pt": "d6e5027d555c271c8d6a6598846ab29c4225f4c57d3d387393fff1825ea63b8b",
+      "model_60.pt": "004c70674b7c5f29b8c3ea993164b5c6cd098a0bc4ba4f06e568ed3aaffdcdb3",
+      "model_120.pt": "f2541fdd6f75e36614a5cd76c62236ec2442ca4705c8bf4377a3fb653bd1d068",
+      "model_180.pt": "cb0e5675ddedd8a154074f87659ff7efd0a99f6f91c534a072a498f39073a13e",
+      "model_240.pt": "6e96319a44eb02f24af057f28f8e0e119db1719020477558829ff18e54d1f4db",
+      "model_300.pt": "abaf65a5ec1798a2f64370def673ec68d2e31975d1122b7c996ef3d0ac339ce4",
+      "model_360.pt": "278976a4fbc93d6d66468d072f341a99409c0d5d03f5e855d17a5e0decb8eb98",
+      "model_420.pt": "91e162c4f3edd303884fdae0a47cd656ad4361f86e785d1318c592d307b7440f",
+      "model_480.pt": "11b378d33838f8e4d66330f8df990e5cee52afc54ca266b63bb0e99b8eaf6238"
+    },
+    "files": {
+      "course_seed43/test_rough_B_transfer.json": "4be4340704ae017a0e5e10f6ab9e0ec0ca7fdeea171158caa524c852f6ba8be0",
+      "validation/course_seed43_10201/test_rough_B_transfer.json": "061e2476d05d028e2e16207e8f2b5df9b34539291f684a80bfeab21f00dd37d2",
+      "validation/course_seed43_10202/test_rough_B_transfer.json": "66fa9be84b05e22cdd62f0f49f727478223d6f5963164e66e319d89e38ebf095",
+      "validation/course_seed43_10203/test_rough_B_transfer.json": "dd5da839ce0e03dc892ad3fc8fccd47dd55ce362390fe7d4467bc8d321d62cfc",
+      "course_seed43/test_flat_B_transfer.json": "98b7ac51881920b9e304dd04ce5b4c483fae0572cfa540dd0701835ff6b3d62a",
+      "validation/course_seed43_10201/test_flat_B_transfer.json": "ed5bde749d1d6ccd603b82efc77ab0de1efdf0459b74ed5c973ac2848adb2490",
+      "validation/course_seed43_10202/test_flat_B_transfer.json": "fe29ae3cd5e233d72a77a621dc36b0152c9e065c39642fb4d1fc9c18540e06e8",
+      "validation/course_seed43_10203/test_flat_B_transfer.json": "10af8e1844582516682f22789bcda941b040678e8334308c50b3e421820e9b83"
+    },
+    "full_middle": 162,
+    "full_last": 282
+  },
+  "control_seed43": {
+    "info": {
+      "terrain": "5ff9ff625ce23fd7dfbea061a4447e400c442e26ce1e782985070f11f56e5f31",
+      "tiles": [
+        24,
+        24,
+        24
+      ],
+      "iterations": 480,
+      "seconds": 522.1988301960009
+    },
+    "plan": {
+      "seed": 43,
+      "ablation": "bn_lr",
+      "calibrated": {
+        "path": "runs/calibrate_r80_25c91dd793_seed742/source/model_80.pt",
+        "sha256": "4bee4bd1556d0529f133f774f6bac889a2c51efb6b3e2120de92c326840f1c42",
+        "seconds": 1480.3000900600018,
+        "iteration": 80,
+        "weights": [
+          0.2602844536304474,
+          -0.36499524116516113,
+          0.08904232829809189,
+          0.03882216289639473,
+          -0.23294849693775177,
+          0.570966899394989,
+          -0.1512654721736908,
+          0.016287099570035934,
+          -0.1139032319188118,
+          0.18508045375347137,
+          0.39935022592544556
+        ]
+      },
+      "code": "08b157eac6ffea7b3cfef470de8aacf83ce413f2231e71a9db0c7d5374b4af29",
+      "source": 80,
+      "steps": 480,
+      "interval": 60,
+      "speed": {
+        "flat": 0.5,
+        "fast": 1.5,
+        "rough": 0.5
+      },
+      "probe": {
+        "flat": 0.4,
+        "fast": 1.2,
+        "rough": 0.4
+      },
+      "envs": 1024,
+      "smoke": false,
+      "legs": "scaled-pd",
+      "precision": true,
+      "arm": "control",
+      "heights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "trainer": "956abf7094bf751fbe0c9723fb8464ca423846e9d13de657cb4a060c09646602",
+      "driver": "899f18e37a876f80d684a8afb290a8af535331b0d1ecd30aa2ee277e2c5e5c87"
+    },
+    "models": {
+      "model_0.pt": "5c9b26be6f766a4ab317fee8a62f0245e11385a06dbc2f7cb74312f38f5dc931",
+      "model_60.pt": "d13ddb0257a27527e0e650198b16a7f40a53b831983027dc1f1c06ae022bdee9",
+      "model_120.pt": "bcb5247391801afbcefedb3d256bfc707256bf75f4cf1a6dcc864af2dc5af8a3",
+      "model_180.pt": "c6fbd164d174f5dc8ea4d9572e6aa49acf091d1e29dbe9b7b9f93bab0fb2895a",
+      "model_240.pt": "67856bf4e4a0fc82ae16ed0c09ace93f386927c4f3404bd97c7985d9f013965e",
+      "model_300.pt": "8f6bdb60c74b094d0fb64dbc46d34585381aa8f25f03d8f56d61a201fda71ad6",
+      "model_360.pt": "a59f8d4b47f26d0ea662bd2859443a0494870fd55c1802ac46a57dbe855fb80b",
+      "model_420.pt": "08aff9af6b62394691ed3f905b1678025345cbca34b6a73156797a0573c3e34e",
+      "model_480.pt": "5b7840c1490196c3888e5d0ff1c4105b578db44ce74840fdd35d3cf780dd1386"
+    },
+    "files": {
+      "control_seed43/test_rough_B_transfer.json": "7e850c7f86c97ce1246fbe41e5740b1fd57e4f36631ff43ae0897271f96c665f",
+      "validation/control_seed43_10201/test_rough_B_transfer.json": "6f29cff7caaff0cf298c678c85b565bf93b37b032ec592e927412403b7604e35",
+      "validation/control_seed43_10202/test_rough_B_transfer.json": "a378ad08b3ea15b078fa94c5414f44f742f90fafa230c1044e13f7f223163c73",
+      "validation/control_seed43_10203/test_rough_B_transfer.json": "7ed6bfd46bc85d3a3adb8c7d53ce3b179626248998f3c8974a6d026eaf10ea0a",
+      "control_seed43/test_flat_B_transfer.json": "61b22cfce1830a1bffe27172ce408f7b4b1ae9ba046c9b4e604e2070692b0e31",
+      "validation/control_seed43_10201/test_flat_B_transfer.json": "ebf743bd762995ae612d97c399075e0bf28e92ad4a617a3303adcdd6040334a2",
+      "validation/control_seed43_10202/test_flat_B_transfer.json": "a64125aa6fef3e4e36f5da54836b92bba87b32f53711340078c67d84578bde2b",
+      "validation/control_seed43_10203/test_flat_B_transfer.json": "3fd0583847304877431faa88af8928c87a3898490e17c14cc68c3ec16b59d9cf"
+    },
+    "full_middle": 162,
+    "full_last": 282
+  }
+}

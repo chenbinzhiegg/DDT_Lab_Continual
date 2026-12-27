@@ -2,8 +2,10 @@
 
 ## 当前交接卡（每轮更新这里）
 
+- [x] **B-CL-03 完成**　[课程对照与反馈解耦](results/b_cl_03/summary.md)。主复测全高 143、141/192，课程 125、62；追加全高 157、140，课程 119、76。全高两种子双任务合计均过线，43 有分项未过。优先保留全高换图和在线反馈，仿真候选 control_seed42 末档。无在跑作业。
+- [ ] **下一轮候选**　固定全高，增加训练种子并单独比较是否换图，核实 43 的弱分项。尚未启动。
 - [x] **B-CL-02 完成**　[诊断报告和审计](results/b_cl_02/summary.md)。43 原高 79/192、半高 140、零高 154。持续欠速叠加地形波动。两轮同时加固定偏移出现反向闭环响应，不改正式策略。无活动作业。
-- [ ] **后续候选**　先分离反馈前后动作及轮地相对速度，再考虑地形课程配对训练。未启动。L01–L06 仅为历史记录。
+- [x] B-CL-02 后续反馈和课程对照已在 03 执行。L01–L06 仅为历史记录。
 - [x] **B-CL-01 已完成**　[报告、曲线及审计](results/b_cl_01/summary.md) · [任务书](B_CL_01.md)。42/43 四次连续训练、独立复测 102 格总矩阵已核验。bn_lr 崎岖 145、79/192，平地 190、153/192。两次均优于普通迁移，仅 42 双任务过线。无活动 B 作业，真机未验证。
 
 
@@ -109,3 +111,5 @@ bash run.sh 2>&1 | tee "runs/D-$(date +%Y%m%d-%H%M%S).log"
 - 2026-12-27 Legion｜2cc6bd0，env_isaaclab，python -u scripts/b_cl_01.py all。日志 runs/b_cl_01/all.log，四组 B_transfer/model_480.pt 均完成，进程正常退出。CPU 30/30、两臂 Isaac 短跑、36 档审计及 6528 回合评估通过。见 results/b_cl_01/summary.md。复核命令 python scripts/b_cl_report.py。未上真机。
 
 - 2026-12-27 Legion Linux｜回放入口 b293173，python -u scripts/b_cl_02.py all 和 python -u scripts/b_cl_02_probe.py。沿用 B-CL-01 bn_lr 两个 model_480.pt，未训练。初版排除，日志 runs/b_cl_02/isolated/all.log、runs/b_cl_02/probe.log。CPU 34/34，Isaac 24 格 1536 回合，六格历史人数完全复现。已退出，真机未验证。离线复核 python scripts/b_cl_02_probe.py report && python scripts/b_cl_02_report.py。
+
+- 2026-12-27 Legion Linux｜训练与反馈 8bf733f，python -u scripts/b_cl_03.py、python -u scripts/b_cl_03_feedback.py 和 python -u scripts/b_cl_03_extra.py run。训练无恢复，四组 runs/b_cl_03/{control,course}_seed{42,43}/B_transfer/model_480.pt 齐全。日志 all.log、feedback.log、extra*.log、debug.log。追加评估中断后补全。CPU 36/36，Isaac 96 格主矩阵、24 格追加及 18 格诊断。全部结束，真机未验证。复核 python scripts/b_cl_03_report.py && python scripts/b_cl_03_extra.py。
