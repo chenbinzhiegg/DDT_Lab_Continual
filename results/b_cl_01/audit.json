@@ -1,0 +1,176 @@
+{
+  "baseline_seed42": {
+    "hashes": {
+      "model_0.pt": "6a3b3dbda77bd7dceda3fb202b92e2eb367b0c95a73ddacb26496e9be4e6eda6",
+      "model_60.pt": "91d71fb6a1429e2b9ed38457be7c6996444bd09f9e8c25af65493d59919e2c83",
+      "model_120.pt": "dded45c4c7b36681e48a76dac668863d73e3decbe7ee158daa3ab694ee8c277f",
+      "model_180.pt": "209625bca06703080bcbf8603433061aa2ed7fa3ce2d60a2120b696d4e862575",
+      "model_240.pt": "51e045a7657c2f92e31afd26054538ecd32ab3d4d1309a47eb780c6778043775",
+      "model_300.pt": "1696d6425dcb1d64cc72d3be531bedccb3771f1cbac3054fc213d1a134ad8781",
+      "model_360.pt": "ef826007553ffa82b07ea3164720652863019f09c19dadfd36b01877d607f3aa",
+      "model_420.pt": "daf4bd0bd0aa6c7c63788253d66689c26f1de40f87f628ea5a0a9b5beb772181",
+      "model_480.pt": "af3911ff528e42d17a6697ba99b035fa2a08fefbbeca7bd5aa52508c61c4fee9"
+    },
+    "training": {
+      "task": "rough",
+      "mode": "transfer",
+      "seconds": 520.3471138189998,
+      "trainable": 682855,
+      "actor_trainable": 230395,
+      "actor_total": 230395,
+      "pnn": null,
+      "iterations": 480,
+      "resumed": false
+    },
+    "Loss/learning_rate": {
+      "first": 9.999999747378752e-06,
+      "last": 9.999999747378752e-06,
+      "steps": 480
+    },
+    "Diagnostic/KL_mean": {
+      "first": 22.46628189086914,
+      "last": 0.02439895272254944,
+      "steps": 480
+    }
+  },
+  "baseline_seed42/test_rough_B_transfer.json": "e9ff324855d13ff7808bf2bd3b669dc43fadd40f99d2dbdc2e0f1e3167e1da97",
+  "baseline_seed42/test_flat_B_transfer.json": "7b0b2a6484bbfe64433a0d83dc03091676e12f660634e06514e3c9bc7b402024",
+  "validation/baseline_seed42_10201_i480/test_rough_B_transfer.json": "7f311bd25aaf1bbfb80a52f53e62171444217f432cd12370d9f3af15b0a18286",
+  "validation/baseline_seed42_10201_i480/test_rough_source.json": "493d443bb840c1c07cc301547dc49c648eeaed5e2892ca8684753f4e18e0836e",
+  "validation/baseline_seed42_10201_i480/test_flat_B_transfer.json": "8b1597a648b4719ce0e9af4ce93ccc015e5694e7a1ae1f1c6928a3f0723713b6",
+  "validation/baseline_seed42_10201_i480/test_flat_source.json": "f497f272b49bcb7505ad4b1b6f5a55641360731385abd6ba79e0ab89fab91714",
+  "validation/baseline_seed42_10202_i480/test_rough_B_transfer.json": "a4e5a86f7aa8d8fb9d190d064eb11633335bf63279819a6e82195e9e04800bd6",
+  "validation/baseline_seed42_10202_i480/test_rough_source.json": "487857859733a649f07018d4cbe8ff5eb223accc441e72e13cf7e41442f7a62b",
+  "validation/baseline_seed42_10202_i480/test_flat_B_transfer.json": "6f18a19ed1d0d05f53fd8952502edbb5abd8623b8f489e600c793e62e39d47e4",
+  "validation/baseline_seed42_10202_i480/test_flat_source.json": "10b6c2cf388afd19f480d8f265fa25999a94ad8ef4adb68339c72f00e492a2c1",
+  "validation/baseline_seed42_10203_i480/test_rough_B_transfer.json": "89fd4df70c73b8068a917a22864e57e081ffa08e8f391fc82a252b7f681a239d",
+  "validation/baseline_seed42_10203_i480/test_rough_source.json": "b0d2ac76a5f912b2194e105ed950ee2d7310727d47fdd4d2567e8332207be208",
+  "validation/baseline_seed42_10203_i480/test_flat_B_transfer.json": "80329ee54c4debb535e3524312f0a800a2991341580c5b34966044684af42d25",
+  "validation/baseline_seed42_10203_i480/test_flat_source.json": "e78e099512cbbf7d78e0daf3a8f0166c22c7861245a24b9ed049b5de7acaccab",
+  "bn_lr_seed42": {
+    "hashes": {
+      "model_0.pt": "1c2a7177a2302db46d1ac1d86e030cd925b230084ef38464263eb10283523f94",
+      "model_60.pt": "e19b31c7cb3dfb06dc36fcea03bc14376e6c276ec90139d7893c4293cea54ebc",
+      "model_120.pt": "7fe4778938271670ad5da2492fc3799002b60cb319a4ea7c6bc3c3c985445266",
+      "model_180.pt": "17f33d283231a533c1b367e15181e79d21dc240bf602be27ba279db6df64cc0c",
+      "model_240.pt": "d922e243ef822efa7760afe91c9320ebb5fd867a560643521578214d75e3f2c9",
+      "model_300.pt": "1bf831f63eb6e41631793e4d782b915ca19b89d96955e308f96b66f9ce2fe10a",
+      "model_360.pt": "c5cf62218008368881156cf057ddd0110c19c68e21158ab64ecd63e856a9a512",
+      "model_420.pt": "d36aea1b4bff925efa1f4fc6fbee5399d5492e4976667f73675601b8b2ef9ea3",
+      "model_480.pt": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f"
+    },
+    "training": {
+      "task": "rough",
+      "mode": "transfer",
+      "seconds": 518.0186283910007,
+      "trainable": 682855,
+      "actor_trainable": 230395,
+      "actor_total": 230395,
+      "pnn": null,
+      "iterations": 480,
+      "resumed": false
+    },
+    "Loss/learning_rate": {
+      "first": 9.999999747378752e-06,
+      "last": 5.062499985797331e-05,
+      "steps": 480
+    },
+    "Diagnostic/KL_mean": {
+      "first": 0.012597600929439068,
+      "last": 0.011296217329800129,
+      "steps": 480
+    }
+  },
+  "bn_lr_seed42/test_rough_B_transfer.json": "26b0c69ca189c9e8ef8139d906e8f29e60a6325ffd29d9aa90bf22fb5e02cf3c",
+  "bn_lr_seed42/test_flat_B_transfer.json": "77013551acbf7c138344830ede6c7688ff239d184e164074651c598150e4ea51",
+  "validation/bn_lr_seed42_10201_i480/test_rough_B_transfer.json": "77bc19990003134fde84cd328b0eca07be63d2f191b4b39e45dc28da5c6b0efa",
+  "validation/bn_lr_seed42_10201_i480/test_flat_B_transfer.json": "dc26cc6d65914573a5a4947e6ed30c69a9f168784e27644e313058132ad78906",
+  "validation/bn_lr_seed42_10202_i480/test_rough_B_transfer.json": "124326f61008e53fdd02ba301a2f9078d9c2e2f46d4ab858f95805d1df905387",
+  "validation/bn_lr_seed42_10202_i480/test_flat_B_transfer.json": "27df5b225be717b30727a541022581b3105b5a803f2662eb18637c4db2e8c08c",
+  "validation/bn_lr_seed42_10203_i480/test_rough_B_transfer.json": "6d5a2d3be141e5ed503dbbaf68301b97c46f804bff135a8ed88a746c10648004",
+  "validation/bn_lr_seed42_10203_i480/test_flat_B_transfer.json": "6bc08032cab7443d342feaf6300f34e2a79a05bcb404318b4213a3ec83513f85",
+  "bn_lr_seed43": {
+    "hashes": {
+      "model_0.pt": "426b14c31f61d5931310a40b6f1ba2137929ec5c90aa22e76f96fa44a13d3af8",
+      "model_60.pt": "f2b7e8b5195fc6044c4447c96f2e8956c45ebd695a036d693f75037e0ab6e4ed",
+      "model_120.pt": "a0a3c7422b2919126dd2ad75e1afab0c6ff25797b25d46f50f057300e62b8ff2",
+      "model_180.pt": "3fcec6db2c556fd467acb8984cf4a1e726cb9bf045b6929c14fcdcc6cb6668c5",
+      "model_240.pt": "c47c047ec96de1535d6c599f728958fecc2f120c1e7d7d745f1dccfbd2143cae",
+      "model_300.pt": "eb0845b6709329d811082232bc4dc6d9cd95594217c552bea148ef0ec70d1628",
+      "model_360.pt": "3051d75a765a38d647e0b1f4792ec5db249ad10011925f5886efa534829285af",
+      "model_420.pt": "ebf384eb79f2dc6104edd8ce3f5a86abb8ae993b4ecf621b5ea65a083e2af809",
+      "model_480.pt": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40"
+    },
+    "training": {
+      "task": "rough",
+      "mode": "transfer",
+      "seconds": 518.9972058050007,
+      "trainable": 682855,
+      "actor_trainable": 230395,
+      "actor_total": 230395,
+      "pnn": null,
+      "iterations": 480,
+      "resumed": false
+    },
+    "Loss/learning_rate": {
+      "first": 9.999999747378752e-06,
+      "last": 2.2500000341096893e-05,
+      "steps": 480
+    },
+    "Diagnostic/KL_mean": {
+      "first": 0.01412480790168047,
+      "last": 0.012692264281213284,
+      "steps": 480
+    }
+  },
+  "bn_lr_seed43/test_rough_B_transfer.json": "3f2b414ca304105cb6b2125d4c67d0e70714dee9351fc3e990c492e5c03329d0",
+  "bn_lr_seed43/test_flat_B_transfer.json": "d6946a4a1d47d8f213b94fd001379c0b469e98903d4586c0459e027c27df3f92",
+  "validation/bn_lr_seed43_10201_i480/test_rough_B_transfer.json": "f8a5ce779473b55962719019b13bafd9fd9e59499469d21af1fe3345afa32baf",
+  "validation/bn_lr_seed43_10201_i480/test_flat_B_transfer.json": "ef2073bdb3a862aa66b3ca6bcb650b2c9c1eb3b742413419d4e86dea2a200c55",
+  "validation/bn_lr_seed43_10202_i480/test_rough_B_transfer.json": "fdb6d565ae992dc7b59374c6404fab920498d72dca6ba27d33b3dbfda7cce2d6",
+  "validation/bn_lr_seed43_10202_i480/test_flat_B_transfer.json": "f0f3837aa5a785b4b646190da61d2e5c3b5152c7ef2e1a114a2d67cde13ce522",
+  "validation/bn_lr_seed43_10203_i480/test_rough_B_transfer.json": "107d8513522228d48278a2709cc3e3e98f50e33852edb4b88148b596209f8632",
+  "validation/bn_lr_seed43_10203_i480/test_flat_B_transfer.json": "9303b966f44a3e24976b47338ef4babdf3d592281f6757603e7f050dc84d7287",
+  "baseline_seed43": {
+    "hashes": {
+      "model_0.pt": "6f2d6b32a0536c839336bdaebf5059e412d55e9830d8d735806cd353513f1052",
+      "model_60.pt": "eb37c4530d815c6eeca2db4b5488327f2e81ca7d71f57a88ae4cf266127c2353",
+      "model_120.pt": "b6de1280af4e5c62af71bea8dcb71ef72a9209436d488bd1c1506f69fa8521a1",
+      "model_180.pt": "cbc0d07c26d24dd6ffe4f9cba0e9b65f40532590bb9cc66eda9d45b845a5c6e9",
+      "model_240.pt": "e9e11f5ede51d3b7c65190ed7d80d89ff7e71627bf989b457500854b8859a062",
+      "model_300.pt": "2575c1e4c360625ee9aa5ddcd7d8881d84c8221c929365a868c2066957540517",
+      "model_360.pt": "1da6593191cd4a4021161a9ecbd5c31543ae422a78fb0d6adbccdffb9a38a92e",
+      "model_420.pt": "344a765e602170df9c6d072d3b14f805c752e9e57b5e736244e8fbb5b31e2193",
+      "model_480.pt": "27a1ecbb5c5921af82e0366794fe9aaaf2846bef36a71e94df55ef6d2b50681e"
+    },
+    "training": {
+      "task": "rough",
+      "mode": "transfer",
+      "seconds": 518.2774555109991,
+      "trainable": 682855,
+      "actor_trainable": 230395,
+      "actor_total": 230395,
+      "pnn": null,
+      "iterations": 480,
+      "resumed": false
+    },
+    "Loss/learning_rate": {
+      "first": 9.999999747378752e-06,
+      "last": 9.999999747378752e-06,
+      "steps": 480
+    },
+    "Diagnostic/KL_mean": {
+      "first": 14.071825981140137,
+      "last": 0.007765916641801596,
+      "steps": 480
+    }
+  },
+  "baseline_seed43/test_rough_B_transfer.json": "472d2b91a579d32df16b3b160844885a826d32034705101c2c9ade85d6f6e2e1",
+  "baseline_seed43/test_flat_B_transfer.json": "0b7576bb7ae65d7972a88569671fcce751b2237a45ff18eb19b3613b3919274c",
+  "validation/baseline_seed43_10201_i480/test_rough_B_transfer.json": "929aaff9fdfcf530f2ed73f7938da59fdcd41a2865719b5ee2051d72d3cf48ea",
+  "validation/baseline_seed43_10201_i480/test_flat_B_transfer.json": "da93fa4cae88c0621da63b22fe18ba0ca3ade78bdf3c9e7da34ef5a8fb5c6696",
+  "validation/baseline_seed43_10202_i480/test_rough_B_transfer.json": "4968d49ed55f5c23c70888a3fbaaf332f0cb5f6270a4d4ad028f180fc9c2ecc6",
+  "validation/baseline_seed43_10202_i480/test_flat_B_transfer.json": "c52b9bff0cb5aa72a6d2524fd66167ce001c6e9b7c4c37099764704b0a905b49",
+  "validation/baseline_seed43_10203_i480/test_rough_B_transfer.json": "3fa7bd7885f4d8893cf5c8f66fffe07a3977cddc1cca1e752fb8ddcfbed13bd8",
+  "validation/baseline_seed43_10203_i480/test_flat_B_transfer.json": "0554818bcb6d59607538bdf70d7abe4bfe3d2801cab6415460da2fbf41e1c636"
+}

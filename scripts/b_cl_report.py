@@ -50,6 +50,7 @@ def collect():
             rows.append(dict(train_seed=s, arm=a, eval_seed=e, **r, passed=int(passed),
                              tracking_fail=int(alive-passed), terminated=int(64-alive)))
 
+    from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
     for s,a in b.PAIRS:
         folder = b.BASE/f"{a}_seed{s}"
         cfg = b.config(s,a)
@@ -59,6 +60,14 @@ def collect():
         if hashes != load(folder/"audit.json"):
             raise ValueError(folder)
         audit[folder.name] = dict(hashes=hashes, training=load(folder/"B_transfer.json"))
+        events = EventAccumulator(str(folder/b.GROUP)).Reload()
+        for key in ("Loss/learning_rate", "Diagnostic/KL_mean"):
+            series = events.Scalars(key)
+            if ([v.step for v in series] != list(range(480))
+                    or not all(math.isfinite(v.value) for v in series)):
+                raise ValueError((folder,key))
+            audit[folder.name][key] = dict(first=series[0].value, last=series[-1].value,
+                                          steps=len(series))
         for task in b.TASKS:
             add(folder,s,a,task,10000+s,b.GROUP)
         for e in b.HELD:
@@ -84,7 +93,7 @@ def collect():
 
 def export(path, rows):
     with path.open("w",newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -100,7 +109,9 @@ def main():
             passed = sum(r["passed"] for r in cells)
             term = sum(r["terminated"] for r in cells)
             first = next((i for i in STEPS if s and table[s,a,t,s+10000,i]["passed"]>=45),None)
-            totals.append(dict(seed=s,arm=a,task=t,counts="/".join(str(r["passed"]) for r in cells),
+            means = {k: sum((r[k] or 0)*(64-r["terminated"]) for r in cells)/(192-term)
+                     if term < 192 else None for k in ("mae","mean_speed","speed_std")}
+            totals.append(dict(**means,seed=s,arm=a,task=t,counts="/".join(str(r["passed"]) for r in cells),
                 passed=passed,tracking_fail=192-term-passed,terminated=term,
                 first=first,minimum=min(table[s,a,t,s+10000,i]["passed"] for i in STEPS) if s else None,
                 seconds=round(cells[0]["seconds"],2)))

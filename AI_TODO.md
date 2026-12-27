@@ -2,10 +2,10 @@
 
 ## 当前交接卡（每轮更新这里）
 
-- [x] **下一轮方案**　[B-CL-01 任务书](B_CL_01.md) 已拟定。A 已收尾，B 仍暂停。下方 L01–L06 为历史清单。
-- [ ] **恢复 B 后第一步**　先按任务书第 1 节预检并实现专用入口，随后做双臂短跑、42/43 配对训练及独立复测。不要直接运行默认 D。
+- [x] **B-CL-01 已完成**　[报告、曲线及审计](results/b_cl_01/summary.md) · [任务书](B_CL_01.md)。42/43 四次连续训练、独立复测 102 格总矩阵已核验。bn_lr 崎岖 145、79/192，平地 190、153/192。两次均优于普通迁移，仅 42 双任务过线。无活动 B 作业，真机未验证。
+- [ ] **后续候选**　优先回放 43 与 42 的崎岖速度误差，区分欠速和波动。尚未启动。下方 L01–L06 为历史清单。
 
-- **当前状态 · A 组正式收尾（科研审查通过）**　[阶段总结与三张图](results/a_final/stage_report.md)、[完整结果索引](results/a_final/summary.md)。03a 修正表、03b 40 格/2560 回合与 04 18 档、72 条目标指标经独立复核。原始数据及结果已归档于 `40cf8ac`；03b 实际记录偏航而非计划的俯仰角速度，已勘误，不影响速度跟踪结论。无需追加 A 组实验，B 暂缓，真机未验证。
+- **历史 · A 组正式收尾（科研审查通过）**　[阶段总结与三张图](results/a_final/stage_report.md)、[完整结果索引](results/a_final/summary.md)。03a 修正表、03b 40 格/2560 回合与 04 18 档、72 条目标指标经独立复核。原始数据及结果已归档于 `40cf8ac`；03b 实际记录偏航而非计划的俯仰角速度，已勘误，不影响速度跟踪结论。无需追加 A 组实验，B 暂缓，真机未验证。
 - **03a 勘误完成**　[勘误与完整更正表](results/a_cl_01/errata.md)、[更正 CSV](results/a_cl_01/forgetting_metrics_corrected.csv)。212 条 JSON 逐字段核对、16 行重算、31 个字段纠正；原报告副本与原表保留。140/192=72.92% 合计过线，但 10201 单项未过；0.06919<0.08 是存活者均值，不能判单回合通过。原 forgetting_metrics.csv 勿直接引用。两种子低速排序反转，旧列保持成立。
 
 ### 已完成与历史交接
@@ -103,3 +103,5 @@ bash run.sh 2>&1 | tee "runs/D-$(date +%Y%m%d-%H%M%S).log"
 - 科研负责人确认 A 组收尾，新增阶段总结与可复现曲线图；修正 03 角速度字段说明和最终报告参数表述。无新增训练或仿真。
 
 - 2026-12-27 Legion Linux｜抓取后 main 与 origin/main 同为 dba2d23。仅拟定 B-CL-01，未启动训练，无新增日志或检查点。python3 scripts/status.py、bash run.sh --dry-run、env_isaaclab CPU 28/28 通过，校准源哈希匹配。沙箱内未见训练进程，GPU 和 tmux 状态未核实。恢复时先运行 python3 scripts/status.py 并按任务书预检。新 Isaac 实验及真机未验证。
+
+- 2026-12-27 Legion｜2cc6bd0，env_isaaclab，python -u scripts/b_cl_01.py all。日志 runs/b_cl_01/all.log，四组 B_transfer/model_480.pt 均完成，进程正常退出。CPU 30/30、两臂 Isaac 短跑、36 档审计及 6528 回合评估通过。见 results/b_cl_01/summary.md。复核命令 python scripts/b_cl_report.py。未上真机。
