@@ -1,0 +1,350 @@
+{
+  "h100_10201_42": {
+    "seed": 10201,
+    "level": 100,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "588aa54865e0d53c2f4a0ff38e317014c10c84f0eb409032a1515cfc277681c0",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "c335d7225b7cf649855f1b2dd99b53b4b6da6f1771d522be080c94dc270c070a",
+      "parity": {
+        "success": 0.0,
+        "survival": 0.0,
+        "mean_speed": 3.5900156958312834e-08,
+        "mae": 4.453118901404096e-09,
+        "speed_std": -8.130841794296018e-08
+      },
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h100_10201_43": {
+    "seed": 10201,
+    "level": 100,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "588aa54865e0d53c2f4a0ff38e317014c10c84f0eb409032a1515cfc277681c0",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "9c16bd8bac9254c25d56f78928ae641d813e493ff25ade3e514a8a14504f5925",
+      "parity": {
+        "success": 0.0,
+        "survival": 0.0,
+        "mean_speed": 2.8950587260823113e-08,
+        "mae": -1.589433171189647e-08,
+        "speed_std": -6.895594900635516e-08
+      },
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h50_10201_42": {
+    "seed": 10201,
+    "level": 50,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "588aa54865e0d53c2f4a0ff38e317014c10c84f0eb409032a1515cfc277681c0",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "208ed37f28708dea67194950a079096693d0851c4858adb202274dcb63102dc1",
+      "max_diff": {
+        "state": 5.960464477539063e-08,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h50_10201_43": {
+    "seed": 10201,
+    "level": 50,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "588aa54865e0d53c2f4a0ff38e317014c10c84f0eb409032a1515cfc277681c0",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "c42a24555278347f063790b8cc740669585818c97681226f216954cfa6cd23e5",
+      "max_diff": {
+        "state": 5.960464477539063e-08,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h0_10201_42": {
+    "seed": 10201,
+    "level": 0,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "588aa54865e0d53c2f4a0ff38e317014c10c84f0eb409032a1515cfc277681c0",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "deb2fa1e6450ee385b0f3ea2a1c2d53b662acf884195f3c9d750f2ebfb1ed61e",
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h0_10201_43": {
+    "seed": 10201,
+    "level": 0,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "588aa54865e0d53c2f4a0ff38e317014c10c84f0eb409032a1515cfc277681c0",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "e119b1a46a776f7ea429eee33645fe4f560c36682dbbcbc0a7a6fc86ec3e07f0",
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h100_10202_42": {
+    "seed": 10202,
+    "level": 100,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "e0ba4170f5e2656e0ccf8475f835f58c3d24f1439a8a42745750aa8820f62d17",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "13157e4609280a144f1f410040dbf424a20c5bfc16b8c59a085233dfa4303434",
+      "parity": {
+        "success": 0.0,
+        "survival": 0.0,
+        "mean_speed": 2.1370178737711854e-08,
+        "mae": 2.6026111821231268e-11,
+        "speed_std": -1.3109766910934795e-08
+      },
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h100_10202_43": {
+    "seed": 10202,
+    "level": 100,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "e0ba4170f5e2656e0ccf8475f835f58c3d24f1439a8a42745750aa8820f62d17",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "b04ec3cce72e1f40c85a16094714d7c7d91839a3d6d0f04a5182edd6c4e341bf",
+      "parity": {
+        "success": 0.0,
+        "survival": 0.0,
+        "mean_speed": 4.79081972981632e-08,
+        "mae": 4.242141582455616e-09,
+        "speed_std": -1.1517705908459241e-07
+      },
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h50_10202_42": {
+    "seed": 10202,
+    "level": 50,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "e0ba4170f5e2656e0ccf8475f835f58c3d24f1439a8a42745750aa8820f62d17",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "fc70d9dc59e1723df91a7fa409f17170c27faa1a16a6bd3915c7678e3a8de665",
+      "max_diff": {
+        "state": 5.960464477539063e-08,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h50_10202_43": {
+    "seed": 10202,
+    "level": 50,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "e0ba4170f5e2656e0ccf8475f835f58c3d24f1439a8a42745750aa8820f62d17",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "e21af34f4fbd19db378c2ca458159a5fd74d4ea3655abe5d17342dee5651ab52",
+      "max_diff": {
+        "state": 5.960464477539063e-08,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h0_10202_42": {
+    "seed": 10202,
+    "level": 0,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "e0ba4170f5e2656e0ccf8475f835f58c3d24f1439a8a42745750aa8820f62d17",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "33898ea460eb9d21d5cb25643bba5a74ded2f27e0420ac0424d01d3ff961dcc5",
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h0_10202_43": {
+    "seed": 10202,
+    "level": 0,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "e0ba4170f5e2656e0ccf8475f835f58c3d24f1439a8a42745750aa8820f62d17",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "3e1a23c635d8d03920d6146b69a04062a33a9d3b011a8e67d3620c3e887f9383",
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h100_10203_42": {
+    "seed": 10203,
+    "level": 100,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "8edef72d9f102fc63dfe31078c470e7f2e64e78463ccb5e99efa72718fa7fda6",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "c6294adf96982143ea4276b685247302ece48a11aad0fcf82fa5f67445744bf7",
+      "parity": {
+        "success": 0.0,
+        "survival": 0.0,
+        "mean_speed": -6.988993828116463e-09,
+        "mae": 5.034147765314856e-09,
+        "speed_std": -6.043675374045598e-08
+      },
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h100_10203_43": {
+    "seed": 10203,
+    "level": 100,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "8edef72d9f102fc63dfe31078c470e7f2e64e78463ccb5e99efa72718fa7fda6",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "ef9bde4e8cf9498ec49b9598ed5395c151bf574440a851ac1cf32835c6c099bf",
+      "parity": {
+        "success": 0.0,
+        "survival": 0.0,
+        "mean_speed": 1.7240672611773533e-08,
+        "mae": 2.206943516824822e-10,
+        "speed_std": -4.847676539354584e-08
+      },
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h50_10203_42": {
+    "seed": 10203,
+    "level": 50,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "8edef72d9f102fc63dfe31078c470e7f2e64e78463ccb5e99efa72718fa7fda6",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "0662c07b13314079ee76b21298e10ce4184e04423caf29e6a9efb7625652ddcf",
+      "max_diff": {
+        "state": 5.960464477539063e-08,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h50_10203_43": {
+    "seed": 10203,
+    "level": 50,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "8edef72d9f102fc63dfe31078c470e7f2e64e78463ccb5e99efa72718fa7fda6",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "a5caa166fd478038f4864fdb576476d528019f3b9fe16e713d8193dc578a3d3c",
+      "max_diff": {
+        "state": 5.960464477539063e-08,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h0_10203_42": {
+    "seed": 10203,
+    "level": 0,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "8edef72d9f102fc63dfe31078c470e7f2e64e78463ccb5e99efa72718fa7fda6",
+    "42": {
+      "model": "ca0db136fabfdc4aa4da7189842642d42950663b1c3cea499602e559f367dc6f",
+      "trajectory": "f5fcdbd2f09479603cefedb28a19d7403605889fa6a4b4ab64e619c38849ba22",
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  },
+  "h0_10203_43": {
+    "seed": 10203,
+    "level": 0,
+    "code": "8472b8ca7b35e4f023cc02d9fdb989c69a8304c6d18ad1e4bd820d2fe696390c",
+    "terrain": "8edef72d9f102fc63dfe31078c470e7f2e64e78463ccb5e99efa72718fa7fda6",
+    "43": {
+      "model": "59eee47b9552cd60c1e52638d1808c40657269da99b950a657c91bad1a72ef40",
+      "trajectory": "1b3aac62ecc6a97dc4a5c0d59ca97f74da259ef04572a64ad47f88defb736bec",
+      "max_diff": {
+        "state": 0.0,
+        "joint": 0.0,
+        "mass": 0.0,
+        "material": 0.0,
+        "origin": 0.0
+      }
+    }
+  }
+}

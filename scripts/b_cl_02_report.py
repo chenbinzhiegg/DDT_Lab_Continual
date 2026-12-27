@@ -165,6 +165,30 @@ def groups(rows):
                 yield record
 
 
+def response():
+    """Windowed response relative to unperturbed controls on common survivors."""
+    from scripts.b_cl_02_probe import OUT
+    audit = json.loads((b.REPORT/"probe_audit.json").read_text())
+    rows = []
+    for seed in b.SEEDS:
+        traces = []
+        for d in (0,-1,1):
+            folder = OUT/f"{seed}_{d}" if d else b.RUN/f"h100_{seed}/43"
+            file = folder/"43.npz"
+            if d and audit[folder.name]["trajectory"]!=b.sha(file):
+                raise ValueError(file)
+            traces.append(np.load(file)["trace"].astype(float))
+        x = np.stack(traces)
+        live = ~x[:,:,:,-1].any(axis=(0,1))
+        for i,d in enumerate((-.05,.05),1):
+            for start,end in ((0,1),(1,10),(10,25),(25,50),(50,250)):
+                diff = x[i,start:end,live,:]-x[0,start:end,live,:]
+                rows.append(dict(seed=seed,delta=d,n=int(live.sum()),first=start+1,last=end,
+                    action_diff=diff[...,[11,15]].mean(),wheel_rate_diff=diff[...,4:6].mean(),
+                    speed_diff=diff[...,0].mean()))
+    export("response.csv",rows)
+
+
 def main():
     rows,audit = collect()
     write_json(b.REPORT/"audit.json",audit)
@@ -182,6 +206,8 @@ def main():
         raise ValueError("unmatched initial state")
     export("paired.csv",paired(rows))
     plot(rows,stats)
+    if (b.REPORT/"probe_audit.json").exists() and (b.RUN.parent/"probe").exists():
+        response()
     for r in stats:
         if not r["seed"]:
             print(r["h"],r["train"],r["passed"],r["miss"],r["ended"])
